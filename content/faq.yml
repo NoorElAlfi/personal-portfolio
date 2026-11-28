@@ -79,7 +79,7 @@
 
 - id: research
   question: Have you published research?
-  also_asked_as: ["publications", "papers", "paper", "journal", "journals", "peer reviewed", "published", "thesis", "academic", "authored", "submitted", "thesis defense", "defended", "dissertation"]
+  also_asked_as: ["publications", "papers", "paper", "written papers", "journal", "journals", "peer reviewed", "published", "thesis", "academic", "authored", "submitted", "thesis defense", "defended", "dissertation"]
   answer: >-
     I'm credited in the acknowledgements of a peer-reviewed publication in Environment and Planning
     F (2025/2026) for the GPS privacy audit I did at Queen's Centre for Advanced Computing. My M.Sc.
