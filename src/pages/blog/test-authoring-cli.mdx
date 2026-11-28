@@ -1,10 +1,10 @@
 import WritePathDiagram from "../../components/WritePathDiagram";
 
-At Miipe I wrote a command-line tool that creates test cases for our test-automation platform from a plain YAML file instead of the web UI. In a tenant the dev team set up for me, it generated 40+ test cases without my opening the UI once. Driving the tool, Claude Code wrote an 8-step purchase test from plain words that passed on the platform's executor in 40 seconds, and it repaired a broken test, taking the run from ERROR to PASS for $0.09.
+At Miipe I wrote a command-line tool that creates test cases for our test-automation platform from a plain YAML file instead of the web UI. In a tenant the dev team set up for me, it generated 100+ test cases without my opening the UI once. Driving the tool, Claude Code wrote an 8-step purchase test from plain words that passed on the platform's executor in 40 seconds, and it repaired a broken test, taking the run from ERROR to PASS for $0.09.
 
 ## Results
 
-- **40+ test cases generated, none built in the UI.** A test case used to be clicked together: add a test case, add a step, pick an instruction, fill in each parameter, repeat. Now it is a file.
+- **100+ test cases generated, none built in the UI.** A test case used to be clicked together: add a test case, add a step, pick an instruction, fill in each parameter, repeat. Now it is a file.
 - **An agent-written 8-step purchase test passed in 40 seconds.** From plain words, Claude Code logged in, added two products, checked out through to the order confirmation, then went back to the products page and checked the cart badge was gone. It took 27 turns and cost $0.42.
 - **Three more plain-words requests gave three passing tests.** A login on the-internet, the author of the first quote on quotes.toscrape.com, and a login on saucedemo: all 3 passed on the executor, in 21 turns for $0.20.
 - **A broken test was repaired in place.** The agent found the wrong selector with the tool's `why` command and edited the test case with 3 patches and no new test case. The run went from ERROR to PASS in 10 turns for $0.09.

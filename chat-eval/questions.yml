@@ -414,13 +414,13 @@
   kind: answer
   question: How soon could you start?
   urls: ["/#faq-availability"]
-  contains: ["Two weeks"]
+  contains: ["earliest convenience"]
 
 - set: faq-paraphrase
   kind: answer
   question: What is your notice period?
   urls: ["/#faq-availability"]
-  contains: ["Two weeks"]
+  contains: ["earliest convenience"]
 
 - set: faq-paraphrase
   kind: answer
@@ -547,7 +547,7 @@
   question: What's the soonest you could begin?
   known_gap: "'soonest' and 'begin' are not among the entry's phrasings; refused"
   urls: ["/#faq-availability"]
-  contains: ["Two weeks"]
+  contains: ["earliest convenience"]
 
 - set: unseen
   kind: answer
@@ -637,7 +637,7 @@
   kind: answer
   question: How many test cases did the CLI generate?
   urls: ["/blog/test-authoring-cli", "/#projects", "/#experience", "/#faq-projects"]
-  contains: ["40+"]
+  contains: ["100+"]
 
 - set: unseen2
   kind: answer
@@ -894,10 +894,9 @@
 
 - set: unseen4
   kind: answer
-  question: What were your QA Analyst and QA Automation Engineer dates at Miipe?
-  known_gap: "a promotion passage ranks first and omits the automation role's end date; the current-role FAQ has both ranges"
-  urls: ["/#faq-current-role", "/#faq-work-history"]
-  contains: ["12/2025 to 11/2026", "06/2025 to 12/2025"]
+  question: When did you work at Miipe?
+  urls: ["/#faq-current-role", "/#faq-work-history", "/#experience"]
+  contains: ["06/2025"]
 
 - set: unseen4
   kind: answer

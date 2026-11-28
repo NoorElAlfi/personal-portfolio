@@ -31,7 +31,7 @@
     gold outcomes against 6 for Hugging Face upvotes, though BM25 and embeddings stayed close. The
     EMU defender study: an evidence-only benchmark that keeps ground truth out of the evidence a SOC
     defender sees. At Miipe I built the Test-Authoring CLI:
-    40+ test cases generated from YAML, and an agent-written 8-step test that passed in 40 seconds.
+    100+ test cases generated from YAML, and an agent-written 8-step test that passed in 40 seconds.
     The VLM workspace study: a pre-declared removal-and-rescue design for whether vision enters a
     verbalizable workspace. errag: held-out retrieval from 4 of 20 to 18 of 20. Cryptic Coach: 3.6%
     on unseen clues, up from 1.0%. LucidHover: a VS Code extension that explains a function in the
@@ -45,8 +45,8 @@
   question: Where do you work now?
   also_asked_as: ["current job", "current role", "current position", "current employer", "current company", "who do you work for", "employer", "employed", "what do you do for work", "job title", "present job", "currently working", "last job", "most recent role"]
   answer: >-
-    I'm between roles. My most recent employer was Miipe, where I was a QA Automation Engineer
-    from 12/2025 to 11/2026 and a QA Analyst from 06/2025 to 12/2025; I'm now looking for AI
+    I'm between roles. My most recent employer was Miipe, from 06/2025 to 11/2026: I joined as a
+    QA Analyst and was promoted to QA Automation Engineer in December 2025. I'm now looking for AI
     engineer/researcher and security roles. At Miipe I tested enterprise software for one of
     Canada's largest telecom providers: 30+ automated workflows, and 50+ defects found before
     production release across a 100k+ customer base.
@@ -55,7 +55,7 @@
   question: What is your work history?
   also_asked_as: ["career history", "career", "employment history", "previous jobs", "past jobs", "previous roles", "previous employers", "resume", "cv", "where have you worked", "timeline"]
   answer: >-
-    Miipe, QA Automation Engineer (12/2025 to 11/2026) and QA Analyst (06/2025 to 12/2025). Scale AI,
+    Miipe, QA Analyst and then QA Automation Engineer (06/2025 to 11/2026). Scale AI,
     AI Trainer in adversarial prompting, as a contractor (03/2024 to 06/2025). BlackBerry, Security
     Technology Research Student (09/2023 to 12/2023). Queen's University, Head Teaching Assistant
     (01/2023 to 04/2023). Queen's Centre for Advanced Computing, Software Developer Intern
@@ -130,7 +130,7 @@
   question: When can you start?
   also_asked_as: ["start date", "earliest start", "notice", "notice period", "how soon", "availability", "available", "start", "join", "two weeks"]
   answer: >-
-    Two weeks from an offer.
+    I can start at your earliest convenience.
 
 - id: work-authorization
   question: Do you need sponsorship, and are you authorized to work in Canada?

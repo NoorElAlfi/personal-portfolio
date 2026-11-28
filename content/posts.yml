@@ -38,8 +38,8 @@
   source_ids: []
   generated: false
 - slug: test-authoring-cli
-  title: "Test-authoring CLI at Miipe: 40+ test cases generated from YAML without the UI"
-  summary: "At Miipe I built a CLI that generates test cases from YAML, 40+ in a tenant of my own; Claude Code used it to write an 8-step purchase test that passed and to repair a broken test for $0.09."
+  title: "Test-authoring CLI at Miipe: 100+ test cases generated from YAML without the UI"
+  summary: "At Miipe I built a CLI that generates test cases from YAML, 100+ in a tenant of my own; Claude Code used it to write an 8-step purchase test that passed and to repair a broken test for $0.09."
   tags:
     - agents
     - playwright

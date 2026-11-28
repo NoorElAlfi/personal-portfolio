@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 // Four results already published on this site, each linking to where they are shown.
 const proof = [
-  { value: '40+', label: 'test cases generated from YAML at Miipe, without the UI', to: '/blog/test-authoring-cli' },
+  { value: '100+', label: 'test cases generated from YAML at Miipe, without the UI', to: '/blog/test-authoring-cli' },
   { value: '18 of 20', label: 'held-out questions where errag retrieved the right page, up from 4', to: '/blog/elden-ring-rag' },
   { value: '96,000/s', label: 'log lines parsed by SIEM Guard rules, against roughly 1 on the LLM path', to: '/blog/siem-guard-detection-hardening' },
   { value: '50+', label: 'defects found before production release across a 100k+ customer base', href: '#experience' },
@@ -60,7 +60,7 @@ function Hero() {
               I build and evaluate agentic AI systems, with a focus on security, <span className="text-muted">and I'm looking for AI engineer/researcher and security roles.</span>
             </p>
             <p className="max-w-xl text-[0.95rem] leading-7 text-muted">
-              My work includes a test-authoring CLI that generated 40+ test cases from YAML without opening the UI, a security-log pipeline that parses 96,000 lines a second, and local LLM tooling.
+              My work includes a test-authoring CLI that generated 100+ test cases from YAML without opening the UI, a security-log pipeline that parses 96,000 lines a second, and local LLM tooling.
             </p>
           </div>
 

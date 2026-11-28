@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { createSearcher, tokenize } from "../lib/chatSearch";
 
@@ -69,14 +70,16 @@ function ChatWidget() {
     };
   }, []);
 
-  // Keep the launcher clear of the footer links while it is on screen.
+  // Dock the launcher into the footer (after the Email link) while the footer is on screen, so it
+  // never floats over the footer; elsewhere it stays fixed in the corner.
+  const [dockSlot, setDockSlot] = useState(null);
   useEffect(() => {
     if (!searcher) return undefined;
-    const previous = document.body.style.paddingBottom;
-    document.body.style.paddingBottom = "4.5rem";
-    return () => {
-      document.body.style.paddingBottom = previous;
-    };
+    const slot = document.getElementById("chat-launcher-slot");
+    if (!slot || typeof IntersectionObserver === "undefined") return undefined;
+    const obs = new IntersectionObserver(([entry]) => setDockSlot(entry.isIntersecting ? slot : null));
+    obs.observe(slot);
+    return () => obs.disconnect();
   }, [searcher]);
 
   useEffect(() => {
@@ -124,18 +127,22 @@ function ChatWidget() {
 
   if (!searcher) return null;
 
+  const launcher = (
+    <button
+      ref={launcherRef}
+      type="button"
+      onClick={() => setOpen((v) => !v)}
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      className={`chat-launcher ${dockSlot ? "" : "fixed bottom-4 right-4 z-40"} rounded-full border border-signal bg-signal px-5 py-3 text-sm font-bold text-[#17200d] transition hover:-translate-y-0.5`}
+    >
+      Ask this site
+    </button>
+  );
+
   return (
     <>
-      <button
-        ref={launcherRef}
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        className="chat-launcher fixed bottom-4 right-4 z-40 rounded-full border border-signal bg-signal px-5 py-3 text-sm font-bold text-[#17200d] transition hover:-translate-y-0.5"
-      >
-        Ask this site
-      </button>
+      {dockSlot ? createPortal(launcher, dockSlot) : launcher}
 
       {open && (
         <div

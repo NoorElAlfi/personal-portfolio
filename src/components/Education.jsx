@@ -7,13 +7,13 @@ const educationList = [
     institution: "Queen's University",
     degree: 'Research-Based M.Sc. in AI and Cybersecurity (NSERC CREATE Cybersecurity Program); thesis defended',
     gpa: 'GPA 3.9/4.3',
-    duration: '2022 - May 2027 (expected graduation)',
+    duration: 'May 2027 (expected graduation)',
   },
   {
     institution: "Queen's University",
     degree: 'Bachelor of Computing (Hons.) with a specialization in Computer Science with Professional Internship',
     gpa: 'GPA 3.32/4.3',
-    duration: '2017 - 2022',
+    duration: '2022',
   },
 ];
 

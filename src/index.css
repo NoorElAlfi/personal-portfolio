@@ -602,58 +602,6 @@ details[id],
   border-left: 2px solid var(--signal);
 }
 
-.project-glyph {
-  width: 4.5rem;
-  flex: none;
-  opacity: 0.72;
-}
-
-.project-glyph-featured {
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--canvas) 42%, transparent);
-  padding: 0.65rem 0.9rem;
-  opacity: 1;
-}
-
-.project-glyph svg {
-  display: block;
-  width: 100%;
-  height: 3.2rem;
-}
-
-.project-glyph-featured svg {
-  height: 4.4rem;
-}
-
-.project-glyph-grid {
-  stroke: color-mix(in srgb, var(--line) 65%, transparent);
-  stroke-width: 0.6;
-}
-
-.project-glyph-line {
-  stroke: var(--brand-500, #769e2d);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
-
-.dark .project-glyph-line {
-  stroke: var(--signal);
-}
-
-.project-glyph-point {
-  fill: var(--canvas);
-  stroke: var(--brand-500, #769e2d);
-  stroke-width: 1.5;
-}
-
-.dark .project-glyph-point {
-  fill: var(--surface);
-  stroke: var(--signal);
-}
-
 .section-heading {
   position: relative;
 }

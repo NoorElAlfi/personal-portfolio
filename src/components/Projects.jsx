@@ -14,24 +14,6 @@ function ProjectTags({ tag }) {
   );
 }
 
-function ProjectGlyph({ index, featured = false }) {
-  const paths = [
-    'M4 56L30 42L55 49L83 19L110 35L142 12L176 24',
-    'M4 50H35L53 24H83L105 57H136L153 36H176',
-    'M4 58L32 58L32 31L68 31L68 45L108 45L108 17L145 17L145 36L176 36',
-  ];
-  return (
-    <div aria-hidden="true" className={`project-glyph ${featured ? 'project-glyph-featured' : ''}`}>
-      <svg viewBox="0 0 180 70" fill="none" focusable="false">
-        <path className="project-glyph-grid" d="M0 17.5H180M0 35H180M0 52.5H180M45 0V70M90 0V70M135 0V70" />
-        <path className="project-glyph-line" d={paths[index % paths.length]} />
-        <rect className="project-glyph-point" x="79" y="15" width="8" height="8" />
-        <rect className="project-glyph-point" x="138" y="32" width="8" height="8" />
-      </svg>
-    </div>
-  );
-}
-
 /** The lead projects, with the published headline doing the visual work. */
 function Projects() {
   return (
@@ -51,7 +33,6 @@ function Projects() {
                     <span aria-hidden="true" />
                     {String(index + 1).padStart(2, '0')} / {project.status}
                   </span>
-                  <span className="font-mono text-micro uppercase tracking-[0.12em] text-faint">Selected work</span>
                 </div>
 
                 {featured ? (
@@ -62,17 +43,13 @@ function Projects() {
                       {project.headline && <p className="project-headline mt-6 max-w-xl text-xl font-semibold leading-snug tracking-[-0.025em] text-brand-700 dark:text-brand-300 sm:text-2xl">{project.headline}</p>}
                     </div>
                     <div className="flex min-w-0 flex-col">
-                      <ProjectGlyph index={index} featured />
-                      <p className="mt-5 text-sm leading-7 text-muted"><RichText text={project.description} /></p>
+                      <p className="text-sm leading-7 text-muted"><RichText text={project.description} /></p>
                       <ProjectLinks links={project.links} />
                     </div>
                   </div>
                 ) : (
                   <>
-                    <div className="flex items-start justify-between gap-4">
-                      <ProjectTags tag={project.tag} />
-                      <ProjectGlyph index={index} />
-                    </div>
+                    <ProjectTags tag={project.tag} />
                     <h3 className="mt-5 text-xl font-bold tracking-[-0.03em] text-ink">{project.title}</h3>
                     {project.headline && <p className="project-headline mt-4 text-lg font-semibold leading-snug tracking-[-0.02em] text-brand-700 dark:text-brand-300">{project.headline}</p>}
                     <p className="mt-5 flex-grow text-sm leading-7 text-muted"><RichText text={project.description} /></p>
