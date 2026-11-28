@@ -8,7 +8,7 @@ const RESCUE_PLUGS = [
     effect:
       "If the answer recovers, the J-component carries the concept across visual appearances.",
     tone: "bg-emerald-50 border-emerald-400 text-emerald-900 dark:bg-emerald-950/50 dark:border-emerald-500 dark:text-emerald-200",
-    barClass: "bg-emerald-500 dark:bg-emerald-400",
+    barClass: "bg-emerald-800 dark:bg-emerald-700",
   },
   {
     id: "text",
@@ -17,7 +17,7 @@ const RESCUE_PLUGS = [
     effect:
       "Tests whether a text-derived workspace state can stand in for the visual one.",
     tone: "bg-cyan-50 border-cyan-400 text-cyan-900 dark:bg-cyan-950/50 dark:border-cyan-500 dark:text-cyan-200",
-    barClass: "bg-cyan-500 dark:bg-cyan-400",
+    barClass: "bg-cyan-800 dark:bg-cyan-700",
   },
   {
     id: "wrong_class",
@@ -26,7 +26,7 @@ const RESCUE_PLUGS = [
     effect:
       "Under a routed workspace, writing in the wrong class shifts the output to that class's linked fact.",
     tone: "bg-amber-50 border-amber-400 text-amber-900 dark:bg-amber-950/50 dark:border-amber-500 dark:text-amber-200",
-    barClass: "bg-amber-500 dark:bg-amber-400",
+    barClass: "bg-amber-800 dark:bg-amber-700",
   },
   {
     id: "random",
@@ -35,7 +35,7 @@ const RESCUE_PLUGS = [
     effect:
       "Norm-matched noise control: rules out that any vector of the same magnitude rescues the answer.",
     tone: "bg-slate-100 border-slate-400 text-slate-900 dark:bg-slate-800 dark:border-slate-500 dark:text-slate-200",
-    barClass: "bg-slate-400 dark:bg-slate-500",
+    barClass: "bg-slate-700 dark:bg-slate-600",
   },
 ];
 

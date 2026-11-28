@@ -11,7 +11,8 @@ const STAGES = [
   {
     id: "residual",
     title: "Residual stream",
-    detail: "Vector at a chosen layer splits into a sparse J-component and a leftover remainder.",
+    detail:
+      "The J-lens reads the residual-stream vector at a chosen layer. The sparse decomposition belongs to the concept probe, not the residual: concept probe = J-component + remainder.",
   },
   {
     id: "jacobian",
@@ -41,7 +42,7 @@ function LensPipelineDiagram() {
     <figure className="my-7">
       <div
         className="not-prose rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-900/60 sm:p-5"
-        role="img"
+        role="group"
         aria-label="Schematic of the Jacobian lens pipeline: a residual-stream vector leaves a mid-layer block, passes through an averaged Jacobian into the final-layer basis, then through the unembedding to produce a margin-scored word list."
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -65,6 +66,7 @@ function LensPipelineDiagram() {
                 <button
                   key={layer.id}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedLayer(layer.id)}
                   className={`rounded-lg border px-2 py-2 text-center text-xs font-medium transition sm:text-sm ${
                     isSelected
@@ -85,14 +87,14 @@ function LensPipelineDiagram() {
           </p>
         </div>
 
-        {/* Mobile stacked pipeline (preserves readable label sizes at 375px) */}
+        {/* Mobile stacked pipeline (visual only; the stage pills below are the controls) */}
         <div
           className="my-3 flex flex-col items-stretch gap-1.5 sm:hidden"
           aria-hidden="true"
         >
           <button
             type="button"
-            onClick={() => setActiveStage("residual")}
+            tabIndex={-1}
             className={`rounded-lg border px-3 py-2.5 text-left transition ${
               activeStage === "residual"
                 ? "border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-950/60"
@@ -103,7 +105,7 @@ function LensPipelineDiagram() {
               Residual vector
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400">
-              J-component + remainder
+              Read by the lens
             </div>
           </button>
 
@@ -123,7 +125,7 @@ function LensPipelineDiagram() {
 
           <button
             type="button"
-            onClick={() => setActiveStage("jacobian")}
+            tabIndex={-1}
             className={`rounded-lg border px-3 py-2.5 text-left transition ${
               activeStage === "jacobian"
                 ? "border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-950/60"
@@ -154,7 +156,7 @@ function LensPipelineDiagram() {
 
           <button
             type="button"
-            onClick={() => setActiveStage("unembed")}
+            tabIndex={-1}
             className={`rounded-lg border px-3 py-2.5 text-left transition ${
               activeStage === "unembed"
                 ? "border-indigo-500 bg-indigo-50 dark:border-indigo-400 dark:bg-indigo-950/60"
@@ -185,7 +187,7 @@ function LensPipelineDiagram() {
 
           <button
             type="button"
-            onClick={() => setActiveStage("margin")}
+            tabIndex={-1}
             className={`rounded-lg border px-3 py-2.5 text-left transition ${
               activeStage === "margin"
                 ? "border-cyan-500 bg-cyan-50 dark:border-cyan-400 dark:bg-cyan-950/50"
@@ -248,7 +250,7 @@ function LensPipelineDiagram() {
                 textAnchor="middle"
                 className="fill-slate-500 text-[10px] dark:fill-slate-400"
               >
-                J-component + rem.
+                Read by the lens
               </text>
             </g>
 
@@ -412,11 +414,16 @@ function LensPipelineDiagram() {
         </div>
 
         {/* Stage selector pills + detail */}
-        <div className="flex flex-wrap gap-1.5 border-t border-slate-200 pt-3 dark:border-slate-700/80">
+        <div
+          className="flex flex-wrap gap-1.5 border-t border-slate-200 pt-3 dark:border-slate-700/80"
+          role="group"
+          aria-label="Pipeline stage"
+        >
           {STAGES.map((stage) => (
             <button
               key={stage.id}
               type="button"
+              aria-pressed={activeStage === stage.id}
               onClick={() => setActiveStage(stage.id)}
               className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
                 activeStage === stage.id
