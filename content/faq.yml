@@ -8,45 +8,50 @@
 
 - id: about-you
   question: Tell me about yourself
-  also_asked_as: ["introduce yourself", "introduction", "intro", "who are you", "background", "bio", "describe yourself", "overview", "about you", "summary of you"]
+  also_asked_as: ["introduce yourself", "introduction", "intro", "who are you", "background", "bio", "describe yourself", "overview", "about you", "summary of you", "graduation", "graduating", "when do you graduate", "expected graduation"]
   answer: >-
-    I'm a QA Automation Engineer at Miipe, promoted from QA Analyst in December 2025, and I'm
-    finishing a research-based M.Sc. in AI and Cybersecurity at Queen's University (thesis defense
-    pending). My thesis work, EMU, is a cyber attack/defense emulation gym for training
-    reinforcement-learning agents for autonomous cyber operations. I build agentic LLM tooling, at
-    work and on my own, and report results with numbers: a test-authoring CLI an AI agent can
-    drive, a security-log pipeline, a local Elden Ring assistant and a fine-tuned crossword model.
-    Before Miipe I did adversarial red-teaming of frontier LLMs at Scale AI, and in 2023 I was a
-    Security Technology Research Student at BlackBerry, where I built a testing framework for a
-    deep-learning vulnerability detector (SySeVR).
+    I'm looking for AI engineer/researcher and security roles. At Miipe I was a QA Automation
+    Engineer, promoted from QA Analyst in December 2025, and I left in November 2026. I'm
+    finishing a research-based M.Sc. in AI and Cybersecurity at Queen's University (NSERC CREATE
+    Cybersecurity Program); my thesis is defended and I expect to graduate in May 2027. The thesis
+    work, EMU, is a cyber attack/defense emulation gym for training reinforcement-learning agents
+    for autonomous cyber operations. I've built agentic LLM tooling at Miipe and on my own, and
+    report results with numbers: a test-authoring CLI an AI agent can drive, a security-log
+    pipeline, a local Elden Ring assistant and a fine-tuned crossword model. Before Miipe I did
+    adversarial red-teaming of frontier LLMs at Scale AI, and in 2023 I was a Security Technology
+    Research Student at BlackBerry, where I built a testing framework for a deep-learning
+    vulnerability detector (SySeVR).
 
 - id: projects
   question: What projects have you worked on, and which is your best?
   also_asked_as: ["portfolio", "best work", "favourite project", "favorite project", "most impressive project", "highlights", "accomplishments", "achievements", "work samples"]
   answer: >-
-    Six I'd lead with. At Miipe, the Test-Authoring CLI: 40+ test cases generated from YAML, and an
-    agent-written 8-step test that passed in 40 seconds. SIEM Guard: rule-first log parsing at
+    Six I'd lead with. At Miipe I built the Test-Authoring CLI: 40+ test cases generated from YAML,
+    and an agent-written 8-step test that passed in 40 seconds. SIEM Guard: rule-first log parsing at
     96,000-98,000 lines/s against roughly 1 on the LLM path. errag: held-out retrieval from 4 of 20
     to 18 of 20. Cryptic Coach: 3.6% on unseen clues, up from 1.0%. LucidHover: a VS Code extension
     that explains a function in the context of the whole repo using a fully local LLM, published on
-    the VS Code Marketplace. EMU: my M.Sc. thesis, a cyber attack/defense emulation gym for
-    training reinforcement-learning agents, with a 200-trial experiment across 5 real CVE targets.
+    the VS Code Marketplace. EMU, my defended M.Sc. thesis: a cyber attack/defense emulation gym
+    for training reinforcement-learning agents, with a 200-trial experiment across 5 real CVE
+    targets.
     If I had to pick one, it's the CLI: it writes to a live platform behind a write gate and an
     audit log, and an AI agent can drive it safely.
 
 - id: current-role
   question: Where do you work now?
-  also_asked_as: ["current job", "current role", "current position", "current employer", "current company", "who do you work for", "employer", "employed", "what do you do for work", "job title", "present job", "currently working"]
+  also_asked_as: ["current job", "current role", "current position", "current employer", "current company", "who do you work for", "employer", "employed", "what do you do for work", "job title", "present job", "currently working", "last job", "most recent role"]
   answer: >-
-    I'm a QA Automation Engineer at Miipe, and was a QA Analyst there from June 2025. I test
-    enterprise software for one of Canada's largest telecom providers: 30+ automated workflows,
-    and 50+ defects found before production release across a 100k+ customer base.
+    I'm between roles. My most recent employer was Miipe, where I was a QA Automation Engineer
+    from 12/2025 to 11/2026 and a QA Analyst from 06/2025 to 12/2025; I'm now looking for AI
+    engineer/researcher and security roles. At Miipe I tested enterprise software for one of
+    Canada's largest telecom providers: 30+ automated workflows, and 50+ defects found before
+    production release across a 100k+ customer base.
 
 - id: work-history
   question: What is your work history?
   also_asked_as: ["career history", "career", "employment history", "previous jobs", "past jobs", "previous roles", "previous employers", "resume", "cv", "where have you worked", "timeline"]
   answer: >-
-    Miipe, QA Automation Engineer (12/2025 to now) and QA Analyst (06/2025 to 12/2025). Scale AI,
+    Miipe, QA Automation Engineer (12/2025 to 11/2026) and QA Analyst (06/2025 to 12/2025). Scale AI,
     AI Trainer in adversarial prompting, as a contractor (03/2024 to 06/2025). BlackBerry, Security
     Technology Research Student (09/2023 to 12/2023). Queen's University, Head Teaching Assistant
     (01/2023 to 04/2023). Queen's Centre for Advanced Computing, Software Developer Intern
@@ -70,19 +75,24 @@
 
 - id: research
   question: Have you published research?
-  also_asked_as: ["publications", "papers", "paper", "journal", "journals", "peer reviewed", "published", "thesis", "academic", "authored", "submitted"]
+  also_asked_as: ["publications", "papers", "paper", "journal", "journals", "peer reviewed", "published", "thesis", "academic", "authored", "submitted", "thesis defense", "defended", "dissertation"]
   answer: >-
     I'm credited in the acknowledgements of a peer-reviewed publication in Environment and Planning
     F (2025/2026) for the GPS privacy audit I did at Queen's Centre for Advanced Computing. My M.Sc.
-    thesis work, EMU, is not published yet; it is being submitted to journals at the moment.
+    thesis work, EMU, is defended but not published yet; the manuscript is being submitted to
+    journals at the moment.
 
 - id: exploring
   question: What are you exploring right now?
-  also_asked_as: ["interests", "currently interested", "learning now", "working on now", "at the moment", "these days", "lately", "future projects", "upcoming"]
+  also_asked_as: ["interests", "currently interested", "learning now", "working on now", "at the moment", "these days", "lately", "future projects", "upcoming", "interpretability", "mechanistic interpretability", "j-lens"]
   answer: >-
-    AI safety and security: a project idea for a local tool that reads a coding agent's whole
-    session, not one tool call at a time, and flags multi-step, attack-shaped sequences and goal
-    drift. I'm also running experiments with the Jev model.
+    AI safety and security, and mechanistic interpretability. I'm reading and tinkering with
+    circuits and features, sparse autoencoders, and the Jacobian lens (J-lens) from Gurnee,
+    Sofroniew and Lindsey (2026), which maps a residual-stream state at any layer into the
+    final-layer basis to read what the model is disposed to say; I'm applying it to whether visual
+    content reaches a vision-language model's verbalizable workspace. I'm also developing an idea
+    for a local tool that reads a coding agent's whole session, not one tool call at a time, and
+    flags multi-step, attack-shaped sequences and goal drift.
 
 - id: why-hire
   question: Why should we hire you?
@@ -99,10 +109,11 @@
 
 - id: roles
   question: What roles are you looking for?
-  also_asked_as: ["position", "positions", "job you want", "looking for", "next role", "ideal role", "dream job", "career goals", "seeking", "job search", "target role", "opportunities"]
+  also_asked_as: ["position", "positions", "job you want", "looking for", "next role", "ideal role", "dream job", "career goals", "seeking", "job search", "target role", "opportunities", "ai engineer", "ai researcher", "security engineer", "security role"]
   answer: >-
-    Agentic AI and AI-security engineering roles: building and evaluating LLM-based tooling, and
-    securing it.
+    AI engineer/researcher and security roles, including agentic AI work: building and evaluating
+    LLM-based tooling, securing it, and researching autonomous cyber operations and mechanistic
+    interpretability.
 
 - id: relocation
   question: Are you open to relocation, and do you prefer remote or hybrid work?
@@ -133,9 +144,8 @@
   question: Why move from QA into AI and security engineering?
   also_asked_as: ["switch", "career change", "transition", "change careers", "moving away from qa", "quality assurance", "why leave qa", "why ai", "why security", "motivation", "passion"]
   answer: >-
-    AI and security are where my expertise and my passion are. My QA automation work is already
-    where AI agents meet real systems: at Miipe I built a CLI that lets an agent write and repair
-    tests safely. I'm always trying to stay up to date and learn everything I can about both
-    topics, and I do it by building and measuring: red-teaming frontier models at Scale AI,
-    researching autonomous cyber agents for my M.Sc., and shipping local tools like LucidHover and
-    SIEM Guard. I want to do this kind of work full time.
+    AI and security are where my experience and my research are. My QA automation work was where
+    AI agents met real systems: at Miipe I built a CLI that lets an agent write and repair tests
+    safely. I keep learning both by building and measuring: red-teaming frontier models at Scale
+    AI, researching autonomous cyber agents for my M.Sc., and shipping local tools like LucidHover
+    and SIEM Guard. I want to do this kind of work full time.

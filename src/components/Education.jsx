@@ -5,9 +5,9 @@ import Card from './Card';
 const educationList = [
   {
     institution: "Queen's University",
-    degree: 'Research-Based M.Sc. in AI and Cybersecurity (NSERC CREATE Cybersecurity Program)',
+    degree: 'Research-Based M.Sc. in AI and Cybersecurity (NSERC CREATE Cybersecurity Program); thesis defended',
     gpa: 'GPA 3.9/4.3',
-    duration: '2022 - Present',
+    duration: '2022 - May 2027 (expected graduation)',
   },
   {
     institution: "Queen's University",
