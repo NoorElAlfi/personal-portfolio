@@ -50,14 +50,14 @@ function Hero() {
     <section aria-labelledby="hero-title" className="hero-section py-10 sm:py-16 lg:py-20">
       <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14">
         <div className="reveal min-w-0">
-          <span className="eyebrow">Agentic AI &amp; Security Engineer</span>
+          <span className="eyebrow">AI &amp; Security Engineer</span>
           <h1 id="hero-title" className="mt-5 font-display text-display font-extrabold tracking-[-0.07em] text-ink">
             Noor El Alfi<span className="text-brand-600 dark:text-signal">.</span>
           </h1>
           <div className="hero-rule" aria-hidden="true"><span /></div>
           <div className="mt-7 max-w-2xl space-y-5">
             <p className="hero-statement text-ink">
-              I build and evaluate agentic AI systems, with a focus on security, <span className="text-muted">and I'm looking for AI engineer/researcher and security roles.</span>
+              I build and secure LLM agents, and research how models represent what they see. <span className="text-muted">I'm looking for AI engineer/researcher and security roles.</span>
             </p>
             <p className="max-w-xl text-[0.95rem] leading-7 text-muted">
               My work includes a test-authoring CLI that generated 100+ test cases from YAML without opening the UI, a security-log pipeline that parses 96,000 lines a second, and local LLM tooling.

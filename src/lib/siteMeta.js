@@ -3,10 +3,10 @@
 
 export const SITE_NAME = "Noor El Alfi";
 
-export const HOME_TITLE = `${SITE_NAME}: Agentic AI & Security Engineer`;
+export const HOME_TITLE = `${SITE_NAME}: AI & Security Engineer`;
 
 export const HOME_DESCRIPTION =
-  "QA Automation Engineer building local agentic AI tooling, with security and reinforcement-learning research at Queen's University. Projects with measured results.";
+  "AI & Security Engineer. I build and secure LLM agents, and research how models represent what they see; M.Sc. in AI and Cybersecurity at Queen's University. Projects with measured results.";
 
 export const BLOG_TITLE = `Blog | ${SITE_NAME}`;
 
