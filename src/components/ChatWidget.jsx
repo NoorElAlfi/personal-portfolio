@@ -5,7 +5,7 @@ import { createSearcher, tokenize } from "../lib/chatSearch";
 const SUGGESTIONS = [
   "What is Paper Updater?",
   "What does the VLM workspace study test?",
-  "What evidence do EMU defenders see?",
+  "How does EMU decide whether a trial is compromised?",
   "When do you expect to graduate?",
 ];
 

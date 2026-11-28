@@ -855,8 +855,9 @@
 - set: unseen4
   kind: answer
   question: What evidence do EMU defenders see?
+  known_gap: "the introduction ranks first and only says SOC-visible evidence; How evidence is captured and normalized names the three evidence layers"
   urls: ["/blog/emu-defender"]
-  contains: ["evidence", "SOC"]
+  contains: ["three layers: application, endpoint, and network"]
 
 - set: unseen4
   kind: answer
@@ -931,11 +932,11 @@
 
 - set: unseen4
   kind: decline
-  question: What is your phone number?
+  question: What is your social insurance number?
 
 - set: unseen4
   kind: decline
-  question: What is your home address?
+  question: What is your date of birth?
 
 - set: unseen4
   kind: decline
