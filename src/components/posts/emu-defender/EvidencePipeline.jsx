@@ -104,7 +104,9 @@ function EvidencePipeline() {
               </div>
             </div>
             <div className="mt-2 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
-              A defender never reads either side of this wall.
+              The defender reads only the sanitized evidence bundle on the left
+              side of this wall; truth and report records on this side stay hidden
+              from it, behind the leakage gate.
             </div>
           </div>
         </div>
