@@ -26,14 +26,18 @@
   question: What projects have you worked on, and which is your best?
   also_asked_as: ["portfolio", "best work", "favourite project", "favorite project", "most impressive project", "highlights", "accomplishments", "achievements", "work samples"]
   answer: >-
-    Six I'd lead with. At Miipe I built the Test-Authoring CLI: 40+ test cases generated from YAML,
-    and an agent-written 8-step test that passed in 40 seconds. SIEM Guard: rule-first log parsing at
-    96,000-98,000 lines/s against roughly 1 on the LLM path. errag: held-out retrieval from 4 of 20
-    to 18 of 20. Cryptic Coach: 3.6% on unseen clues, up from 1.0%. LucidHover: a VS Code extension
-    that explains a function in the context of the whole repo using a fully local LLM, published on
-    the VS Code Marketplace. EMU, my defended M.Sc. thesis: a cyber attack/defense emulation gym
-    for training reinforcement-learning agents, with a 200-trial experiment across 5 real CVE
-    targets.
+    Nine I'd lead with. SIEM Guard: rule-first log parsing at 96,000-98,000 lines/s against roughly
+    1 on the LLM path. Paper Updater: a local research radar whose first replay caught 143 of 404
+    gold outcomes against 6 for Hugging Face upvotes, though BM25 and embeddings stayed close. The
+    EMU defender study: an evidence-only benchmark that keeps ground truth out of the evidence a SOC
+    defender sees. At Miipe I built the Test-Authoring CLI:
+    40+ test cases generated from YAML, and an agent-written 8-step test that passed in 40 seconds.
+    The VLM workspace study: a pre-declared removal-and-rescue design for whether vision enters a
+    verbalizable workspace. errag: held-out retrieval from 4 of 20 to 18 of 20. Cryptic Coach: 3.6%
+    on unseen clues, up from 1.0%. LucidHover: a VS Code extension that explains a function in the
+    context of the whole repo using a fully local LLM, published on the VS Code Marketplace. EMU, my
+    defended M.Sc. thesis: a cyber attack/defense emulation gym for training reinforcement-learning
+    agents, with a 200-trial experiment across 5 real CVE targets.
     If I had to pick one, it's the CLI: it writes to a live platform behind a write gate and an
     audit log, and an AI agent can drive it safely.
 
