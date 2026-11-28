@@ -8,7 +8,7 @@ import React from "react";
 const TOKEN_RE = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
 
 const DEFAULT_LINK_CLASS =
-  "font-medium text-brand-600 hover:underline dark:text-brand-400";
+  "font-semibold text-brand-700 underline decoration-brand-300/60 underline-offset-4 hover:text-ink hover:decoration-current dark:text-brand-300 dark:hover:text-signal";
 
 export function RichText({ text, linkClassName = DEFAULT_LINK_CLASS }) {
   if (typeof text !== "string" || text.length === 0) return text ?? null;

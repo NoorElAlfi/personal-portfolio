@@ -19,16 +19,19 @@ const educationList = [
 
 function Education() {
   return (
-    <Section id="education" title="Education">
-      <div className="mx-auto max-w-3xl space-y-4">
-        {educationList.map((edu) => (
-          <Card key={edu.degree} className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white">{edu.institution}</h3>
-              <p className="mt-1 text-slate-600 dark:text-slate-300">{edu.degree}</p>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{edu.gpa}</p>
+    <Section id="education" title="Education" eyebrow="05 / Research and study">
+      <div className="grid gap-5 lg:grid-cols-2">
+        {educationList.map((edu, index) => (
+          <Card key={edu.degree} className={`education-card relative overflow-hidden p-6 sm:p-7 ${index === 0 ? 'education-primary' : ''}`}>
+            <div className="flex items-start justify-between gap-5">
+              <h3 className="text-lg font-bold tracking-[-0.02em] text-ink">{edu.institution}</h3>
+              <span aria-hidden="true" className="font-mono text-micro text-faint">0{index + 1}</span>
             </div>
-            <span className="shrink-0 text-sm font-medium text-brand-600 dark:text-brand-400">{edu.duration}</span>
+            <p className="mt-4 leading-7 text-muted">{edu.degree}</p>
+            <div className="mt-5 flex flex-col gap-2 border-t border-line pt-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+              <span className="font-mono text-xs text-faint">{edu.gpa}</span>
+              <span className="font-mono text-xs font-semibold text-brand-700 dark:text-brand-300">{edu.duration}</span>
+            </div>
           </Card>
         ))}
       </div>

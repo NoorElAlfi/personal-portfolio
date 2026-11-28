@@ -25,18 +25,15 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollManager />
-      <div className="relative min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100">
-        {/* Decorative background gradient */}
-        <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-          <div className="absolute -top-32 left-1/2 h-96 w-[36rem] -translate-x-1/2 rounded-full bg-brand-400/20 blur-3xl dark:bg-brand-600/20" />
-          <div className="absolute top-64 right-0 h-72 w-72 rounded-full bg-accent-400/10 blur-3xl dark:bg-accent-500/10" />
-        </div>
+      <div className="relative isolate flex min-h-screen flex-col bg-canvas text-ink">
+        <a href="#main-content" className="skip-link">Skip to content</a>
+        <div className="site-backdrop" aria-hidden="true" />
 
-        <header className="sticky top-0 z-20 border-b border-slate-200/70 bg-slate-50/80 backdrop-blur dark:border-slate-800/70 dark:bg-[#0b1120]/80">
+        <header className="site-header sticky top-0 z-40">
           <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
         </header>
 
-        <main className="mx-auto max-w-5xl px-6 py-14">
+        <main id="main-content" tabIndex={-1} className="site-main mx-auto w-full max-w-[80rem] flex-1 px-5 sm:px-8 lg:px-10">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/blog" element={<Blog />} />

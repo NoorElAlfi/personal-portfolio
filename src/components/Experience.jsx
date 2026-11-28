@@ -58,43 +58,46 @@ const experiences = [
 
 function Experience() {
   return (
-    <Section id="experience" title="Experience">
-      <div className="mx-auto max-w-3xl space-y-4">
-        {experiences.map((exp) => (
-          <Card key={`${exp.title}-${exp.org}`}>
-            <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-              <h3 className="font-semibold text-slate-900 dark:text-white">
-                {exp.title} <span className="font-normal text-slate-500 dark:text-slate-400">at {exp.org}</span>
-              </h3>
-              <span className="shrink-0 text-sm font-medium text-brand-600 dark:text-brand-400">{exp.duration}</span>
+    <Section id="experience" title="Experience" eyebrow="02 / Work history">
+      <ol className="experience-list space-y-5">
+        {experiences.map((exp, index) => (
+          <li key={`${exp.title}-${exp.org}`} className="experience-item grid gap-3 md:grid-cols-[9rem_1fr] md:gap-6">
+            <div className="flex items-center gap-3 md:block md:pt-6">
+              <span className="font-mono text-micro text-faint md:mb-2 md:block">{String(index + 1).padStart(2, '0')}</span>
+              <span className="font-mono text-xs font-semibold text-brand-700 dark:text-brand-300">{exp.duration}</span>
             </div>
-            {exp.promotion && (
-              <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-slate-700 dark:text-slate-200">
-                <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
-                  Promoted
-                </span>
-                <span>{exp.promotion.text}</span>
-                <span className="text-slate-600 dark:text-slate-400">
-                  Previously {exp.promotion.from}, {exp.promotion.fromDuration}.
-                </span>
-              </p>
-            )}
-            <p className="mt-2 text-slate-600 dark:text-slate-300">{exp.description}</p>
-            {exp.feature && (
-              <div className="mt-4 rounded-lg border-l-4 border-brand-500 bg-brand-50 p-4 dark:bg-slate-800/60">
-                <p className="text-sm font-semibold text-slate-900 dark:text-white">{exp.feature.heading}</p>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{exp.feature.body}</p>
-                <Link
-                  to={exp.feature.to}
-                  className="mt-1 inline-block py-1 text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400"
-                >
-                  {exp.feature.label} &rarr;
-                </Link>
-              </div>
-            )}
-          </Card>
+            <Card className="p-6 sm:p-7">
+              <h3 className="text-lg font-bold tracking-[-0.02em] text-ink">
+                {exp.title} <span className="font-normal text-muted">at {exp.org}</span>
+              </h3>
+              {exp.promotion && (
+                <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-2 text-sm text-muted">
+                  <span className="rounded-full border border-brand-200 bg-brand-50 px-2.5 py-1 font-mono text-micro font-semibold uppercase tracking-wide text-brand-800 dark:border-brand-800 dark:bg-brand-900/40 dark:text-brand-200">
+                    Promoted
+                  </span>
+                  <span>{exp.promotion.text}</span>
+                  <span className="text-faint">
+                    Previously {exp.promotion.from}, {exp.promotion.fromDuration}.
+                  </span>
+                </p>
+              )}
+              <p className="mt-3 text-[0.95rem] leading-7 text-muted">{exp.description}</p>
+              {exp.feature && (
+                <div className="mt-5 rounded-xl border-l-4 border-brand-500 bg-brand-50 p-5 dark:bg-brand-900/20">
+                  <p className="text-sm font-bold text-ink">{exp.feature.heading}</p>
+                  <p className="mt-2 text-sm leading-7 text-muted">{exp.feature.body}</p>
+                  <Link
+                    to={exp.feature.to}
+                    className="mt-3 inline-flex min-h-10 items-center py-2 text-sm font-bold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-ink dark:text-brand-300"
+                  >
+                    {exp.feature.label} &rarr;
+                  </Link>
+                </div>
+              )}
+            </Card>
+          </li>
         ))}
-      </div>
+      </ol>
     </Section>
   );
 }

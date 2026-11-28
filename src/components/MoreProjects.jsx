@@ -1,5 +1,6 @@
 import React from "react";
 import Section from "./Section";
+import Card from "./Card";
 import ProjectLinks from "./ProjectLinks";
 import RichText from "../lib/richText";
 import { otherProjects } from "../data/projects";
@@ -8,24 +9,18 @@ import { otherProjects } from "../data/projects";
 function MoreProjects() {
   if (otherProjects.length === 0) return null;
   return (
-    <Section id="more-projects" title="More projects">
-      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <Section id="more-projects" title="More projects" eyebrow="03 / Additional work">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {otherProjects.map((project) => (
-          <div
-            key={project.id}
-            className="flex flex-col rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60"
-          >
-            <h3 className="font-semibold text-slate-900 dark:text-white">
-              {project.title}
-            </h3>
-            <p className="text-xs font-medium uppercase tracking-wide text-brand-600 dark:text-brand-400">
-              {project.tag}
-            </p>
-            <p className="mt-2 flex-grow text-sm text-slate-600 dark:text-slate-300">
-              <RichText text={project.description} />
-            </p>
+          <Card key={project.id} interactive className="more-project-card flex flex-col p-5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="font-mono text-micro font-semibold uppercase tracking-[0.12em] text-brand-700 dark:text-brand-300">{project.tag}</p>
+              <span aria-hidden="true" className="h-2 w-2 flex-none rounded-full bg-brand-400" />
+            </div>
+            <h3 className="mt-4 text-lg font-bold tracking-[-0.02em] text-ink">{project.title}</h3>
+            <p className="mt-3 flex-grow text-sm leading-7 text-muted"><RichText text={project.description} /></p>
             <ProjectLinks links={project.links} />
-          </div>
+          </Card>
         ))}
       </div>
     </Section>
