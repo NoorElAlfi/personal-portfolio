@@ -1,6 +1,5 @@
 import React from 'react';
 import Section from './Section';
-import Card from './Card';
 
 const skillGroups = [
   {
@@ -23,13 +22,18 @@ const skillGroups = [
 
 function Skills() {
   return (
-    <Section id="skills" title="Skills">
-      <div className="mx-auto grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2">
-        {skillGroups.map((group) => (
-          <Card key={group.category}>
-            <h3 className="font-semibold text-brand-600 dark:text-brand-400">{group.category}</h3>
-            <p className="mt-2 text-slate-600 dark:text-slate-300">{group.description}</p>
-          </Card>
+    <Section id="skills" title="Skills" eyebrow="04 / Technical toolkit">
+      <div className="skills-panel">
+        {skillGroups.map((group, index) => (
+          <article key={group.category} className="skill-group">
+            <div className="flex items-center justify-between gap-4">
+              <span aria-hidden="true" className="skill-bracket">[</span>
+              <span aria-hidden="true" className="font-mono text-micro text-faint">{String(index + 1).padStart(2, '0')} / 04</span>
+              <span aria-hidden="true" className="skill-bracket">]</span>
+            </div>
+            <h3 className="mt-5 font-mono text-sm font-bold text-brand-700 dark:text-brand-300">{group.category}</h3>
+            <p className="mt-4 text-sm leading-7 text-muted">{group.description}</p>
+          </article>
         ))}
       </div>
     </Section>

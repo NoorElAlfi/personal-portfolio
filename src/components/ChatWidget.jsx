@@ -17,7 +17,7 @@ function Marked({ text, terms }) {
   const wanted = new Set(terms);
   return text.split(/(\s+)/).map((word, i) =>
     word.trim() && tokenize(word).some((t) => wanted.has(t)) ? (
-      <mark key={i} className="rounded bg-yellow-200 px-0.5 text-slate-900 dark:bg-yellow-400/30 dark:text-white">
+      <mark key={i} className="rounded bg-brand-200 px-0.5 text-slate-900 dark:bg-brand-800/70 dark:text-white">
         {word}
       </mark>
     ) : (
@@ -132,7 +132,7 @@ function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="fixed bottom-4 right-4 z-30 rounded-full bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+        className="chat-launcher fixed bottom-4 right-4 z-40 rounded-full border border-signal bg-signal px-5 py-3 text-sm font-bold text-[#17200d] transition hover:-translate-y-0.5"
       >
         Ask this site
       </button>
@@ -141,7 +141,7 @@ function ChatWidget() {
         <div
           role="dialog"
           aria-label="Ask this site"
-          className="fixed bottom-20 right-4 z-30 flex max-h-[min(36rem,calc(100vh-7rem))] w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+          className="fixed bottom-[5.25rem] right-4 z-40 flex max-h-[min(38rem,calc(100dvh_-_7rem))] w-[min(27rem,calc(100vw_-_2rem))] flex-col overflow-hidden rounded-2xl border border-line border-t-2 border-t-signal bg-surface-raised text-left shadow-lift"
         >
           <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
             <div>

@@ -1,4 +1,7 @@
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
+
+const DIAGRAM_LABEL =
+  "Diagram of the visual two-hop trial and its text-supplied control arm. The visual arm goes from an image tile through an unspoken intermediate bubble to the answer token; a side branch shows the text-supplied arm where the intermediate is typed in the prompt.";
 
 const ARMS = {
   visual: {
@@ -15,26 +18,30 @@ const ARMS = {
 
 function TwoHopTrialDiagram() {
   const [arm, setArm] = useState("visual");
+  const id = useId();
+  const detailId = `${id}-arm-detail`;
   const info = ARMS[arm];
 
   return (
     <figure className="my-7">
-      <div
-        className="not-prose rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-900/60 sm:p-5"
-        role="img"
-        aria-label="Diagram of the visual two-hop trial and its text-supplied control arm. The visual arm goes from an image tile through an unspoken intermediate bubble to the answer token; a side branch shows the text-supplied arm where the intermediate is typed in the prompt."
-      >
+      <div className="not-prose rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700/80 dark:bg-slate-900/60 sm:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Two-hop trial structure
           </span>
-          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
+          <div
+            className="inline-flex max-w-full rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800"
+            role="group"
+            aria-label="Two-hop trial arm"
+          >
             {Object.entries(ARMS).map(([key, item]) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setArm(key)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
+                aria-pressed={arm === key}
+                aria-controls={detailId}
+                className={`min-h-11 rounded-md px-2.5 py-1 text-xs font-medium transition ${
                   arm === key
                     ? "bg-white text-slate-900 shadow-xs dark:bg-slate-700 dark:text-white"
                     : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
@@ -47,7 +54,11 @@ function TwoHopTrialDiagram() {
         </div>
 
         {/* Mobile stacked layout (preserves readable label sizes at 375px) */}
-        <div className="my-3 space-y-2.5 sm:hidden" aria-hidden="true">
+        <div
+          className="my-3 space-y-2.5 sm:hidden"
+          role="img"
+          aria-label={DIAGRAM_LABEL}
+        >
           {/* Visual arm */}
           <div
             className={`space-y-1.5 rounded-lg border border-indigo-200/80 bg-indigo-50/30 p-2.5 transition dark:border-indigo-800/60 dark:bg-indigo-950/20 ${
@@ -161,7 +172,12 @@ function TwoHopTrialDiagram() {
           </div>
         </div>
 
-        <svg viewBox="0 0 620 205" className="hidden h-auto w-full sm:block" aria-hidden="true">
+        <svg
+          viewBox="0 0 620 205"
+          className="hidden h-auto w-full sm:block"
+          role="img"
+          aria-label={DIAGRAM_LABEL}
+        >
           {/* Visual arm row */}
           <g opacity={arm === "visual" ? 1 : 0.45}>
             {/* Image tile */}
@@ -374,7 +390,12 @@ function TwoHopTrialDiagram() {
           </text>
         </svg>
 
-        <p className="mt-2 border-t border-slate-200 pt-2.5 text-xs leading-relaxed text-slate-600 dark:border-slate-700/80 dark:text-slate-300">
+        <p
+          id={detailId}
+          aria-live="polite"
+          aria-atomic="true"
+          className="mt-2 border-t border-slate-200 pt-2.5 text-xs leading-relaxed text-slate-600 dark:border-slate-700/80 dark:text-slate-300"
+        >
           {info.summary}
         </p>
       </div>
