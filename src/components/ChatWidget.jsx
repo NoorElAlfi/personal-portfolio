@@ -3,9 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { createSearcher, tokenize } from "../lib/chatSearch";
 
 const SUGGESTIONS = [
-  "What did you build at Miipe?",
-  "What is SIEM Guard?",
-  "How can I contact you?",
+  "What is Paper Updater?",
+  "What does the VLM workspace study test?",
+  "How does EMU decide whether a trial is compromised?",
+  "When do you expect to graduate?",
 ];
 
 const LINK = /(https?:\/\/[^\s]+|[\w.+-]+@[\w-]+\.[\w.-]+)/g;
@@ -175,7 +176,7 @@ function ChatWidget() {
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               maxLength={200}
-              placeholder="What did you build at Miipe?"
+              placeholder="What is Paper Updater?"
               autoComplete="off"
               className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-500 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400"
             />
@@ -243,23 +244,26 @@ function ChatWidget() {
                   </>
                 ) : (
                   <>
-                    <div className="mt-3 space-y-2">
-                      {result.answer.paragraphs.map((paragraph, i) => (
-                        <p key={i} className="leading-relaxed text-slate-800 dark:text-slate-100">
-                          <Linkified text={paragraph} terms={result.answer.terms} />
-                        </p>
-                      ))}
-                    </div>
-                    <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
-                      From{" "}
-                      <a
-                        href={result.answer.chunk.url}
-                        onClick={(event) => go(event, result.answer.chunk.url)}
-                        className="font-semibold text-brand-700 underline dark:text-brand-300"
-                      >
-                        {sourceLabel(result.answer.chunk)}
-                      </a>
-                    </p>
+                    <article className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
+                      <p className="text-xs font-medium uppercase tracking-wide text-slate-600 dark:text-slate-400">Source</p>
+                      <h3 className="mt-1 text-sm font-semibold">
+                        <a
+                          href={result.answer.chunk.url}
+                          onClick={(event) => go(event, result.answer.chunk.url)}
+                          className="text-brand-700 underline dark:text-brand-300"
+                        >
+                          {sourceLabel(result.answer.chunk)}
+                        </a>
+                      </h3>
+                      <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">Passage from this page, shown verbatim:</p>
+                      <blockquote className="mt-2 space-y-2 border-l-2 border-slate-300 pl-3 dark:border-slate-600">
+                        {result.answer.paragraphs.map((paragraph, i) => (
+                          <p key={i} className="leading-relaxed text-slate-800 dark:text-slate-100">
+                            <Linkified text={paragraph} terms={result.answer.terms} />
+                          </p>
+                        ))}
+                      </blockquote>
+                    </article>
 
                     {result.more.length > 0 && (
                       <div className="mt-4 border-t border-slate-200 pt-3 dark:border-slate-800">
