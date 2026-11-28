@@ -41,6 +41,11 @@ function Navbar({ darkMode, setDarkMode }) {
   const menuButtonRef = useRef(null);
   const location = useLocation();
 
+  const closeMobileMenu = () => {
+    setMenuOpen(false);
+    menuButtonRef.current?.focus();
+  };
+
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname, location.hash]);
@@ -108,17 +113,18 @@ function Navbar({ darkMode, setDarkMode }) {
       {menuOpen && (
         <div id="mobile-navigation" className="mobile-menu absolute inset-x-4 top-[calc(100%_+_0.55rem)] z-50 max-h-[calc(100dvh_-_var(--spacing-header)_-_1.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface-raised p-3 shadow-lift md:hidden">
           <div className="grid gap-1">
-            <NavLink to="/" end className={({ isActive }) => `rounded-xl px-4 py-3 text-sm font-semibold ${isActive ? 'bg-brand-50 text-brand-800 dark:bg-brand-900/40 dark:text-brand-200' : 'text-ink hover:bg-slate-100 dark:hover:bg-slate-800'}`}>Home</NavLink>
-            <Link to="/#projects" className="rounded-xl px-4 py-3 text-sm font-semibold text-ink hover:bg-slate-100 dark:hover:bg-slate-800">Projects</Link>
-            <Link to="/#experience" className="rounded-xl px-4 py-3 text-sm font-semibold text-ink hover:bg-slate-100 dark:hover:bg-slate-800">Experience</Link>
-            <Link to="/#faq" className="rounded-xl px-4 py-3 text-sm font-semibold text-ink hover:bg-slate-100 dark:hover:bg-slate-800">Hiring FAQ</Link>
-            <NavLink to="/blog" className={({ isActive }) => `rounded-xl px-4 py-3 text-sm font-semibold ${isActive ? 'bg-brand-50 text-brand-800 dark:bg-brand-900/40 dark:text-brand-200' : 'text-ink hover:bg-slate-100 dark:hover:bg-slate-800'}`}>Blog</NavLink>
+            <NavLink to="/" end onClick={closeMobileMenu} className={({ isActive }) => `rounded-xl px-4 py-3 text-sm font-semibold ${isActive ? 'bg-brand-50 text-brand-800 dark:bg-brand-900/40 dark:text-brand-200' : 'text-ink hover:bg-slate-100 dark:hover:bg-slate-800'}`}>Home</NavLink>
+            <Link to="/#projects" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-ink hover:bg-slate-100 dark:hover:bg-slate-800">Projects</Link>
+            <Link to="/#experience" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-ink hover:bg-slate-100 dark:hover:bg-slate-800">Experience</Link>
+            <Link to="/#faq" onClick={closeMobileMenu} className="rounded-xl px-4 py-3 text-sm font-semibold text-ink hover:bg-slate-100 dark:hover:bg-slate-800">Hiring FAQ</Link>
+            <NavLink to="/blog" onClick={closeMobileMenu} className={({ isActive }) => `rounded-xl px-4 py-3 text-sm font-semibold ${isActive ? 'bg-brand-50 text-brand-800 dark:bg-brand-900/40 dark:text-brand-200' : 'text-ink hover:bg-slate-100 dark:hover:bg-slate-800'}`}>Blog</NavLink>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-2 border-t border-line pt-3">
             {contacts.map(({ label, href, external }) => (
               <a
                 key={label}
                 href={href}
+                onClick={closeMobileMenu}
                 {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 className="rounded-xl border border-line px-2 py-2.5 text-center text-xs font-semibold text-muted hover:border-brand-400 hover:text-ink"
               >
