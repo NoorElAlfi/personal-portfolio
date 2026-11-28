@@ -46,7 +46,122 @@ function TwoHopTrialDiagram() {
           </div>
         </div>
 
-        <svg viewBox="0 0 620 205" className="h-auto w-full" aria-hidden="true">
+        {/* Mobile stacked layout (preserves readable label sizes at 375px) */}
+        <div className="my-3 space-y-2.5 sm:hidden" aria-hidden="true">
+          {/* Visual arm */}
+          <div
+            className={`space-y-1.5 rounded-lg border border-indigo-200/80 bg-indigo-50/30 p-2.5 transition dark:border-indigo-800/60 dark:bg-indigo-950/20 ${
+              arm === "visual" ? "opacity-100" : "opacity-50"
+            }`}
+          >
+            <div className="flex items-center gap-2.5 rounded-lg border border-indigo-400 bg-indigo-50 px-3 py-2 dark:border-indigo-400 dark:bg-indigo-950/60">
+              <svg viewBox="0 0 28 24" className="h-6 w-7 shrink-0">
+                <rect
+                  width="28"
+                  height="24"
+                  rx="4"
+                  className="fill-indigo-200 dark:fill-indigo-800"
+                />
+                <circle
+                  cx="10"
+                  cy="8"
+                  r="3"
+                  className="fill-indigo-500 dark:fill-indigo-300"
+                />
+                <path
+                  d="M2 22 L11 13 L17 18 L22 14 L26 22 Z"
+                  className="fill-indigo-500 dark:fill-indigo-300"
+                />
+              </svg>
+              <div>
+                <div className="text-xs font-semibold text-slate-900 dark:text-white">
+                  Image tile
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  pixels only
+                </div>
+              </div>
+            </div>
+
+            <svg
+              viewBox="0 0 24 18"
+              className="mx-auto h-4 w-5 text-slate-400 dark:text-slate-500"
+              fill="none"
+            >
+              <path
+                d="M12 1V14M7 10L12 16L17 10"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            <div className="rounded-xl border-2 border-dashed border-amber-500 bg-amber-50/70 px-3 py-2 text-center dark:border-amber-400 dark:bg-amber-950/30">
+              <div className="text-xs font-semibold text-slate-900 dark:text-white">
+                Unspoken intermediate
+              </div>
+              <div className="text-[11px] text-slate-600 dark:text-slate-300">
+                single-token word, never printed
+              </div>
+              <div className="text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                hop 1: identity of shown object
+              </div>
+            </div>
+          </div>
+
+          {/* Text-supplied arm */}
+          <div
+            className={`space-y-1.5 rounded-lg border border-cyan-200/80 bg-cyan-50/30 p-2.5 transition dark:border-cyan-800/60 dark:bg-cyan-950/20 ${
+              arm === "text" ? "opacity-100" : "opacity-50"
+            }`}
+          >
+            <div className="grid grid-cols-2 gap-2">
+              <div className="rounded-lg border border-cyan-400 bg-cyan-50 px-2.5 py-2 text-center dark:border-cyan-400 dark:bg-cyan-950/50">
+                <div className="text-xs font-semibold text-slate-900 dark:text-white">
+                  Text prompt
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  positive control
+                </div>
+              </div>
+              <div className="rounded-lg border border-cyan-400 bg-cyan-50 px-2.5 py-2 text-center dark:border-cyan-400 dark:bg-cyan-950/50">
+                <div className="text-xs font-semibold text-slate-900 dark:text-white">
+                  Named in prompt
+                </div>
+                <div className="text-[11px] text-slate-600 dark:text-slate-300">
+                  typed directly
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <svg
+            viewBox="0 0 24 18"
+            className="mx-auto h-4 w-5 text-slate-400 dark:text-slate-500"
+            fill="none"
+          >
+            <path
+              d="M12 1V14M7 10L12 16L17 10"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+
+          {/* Shared Answer token */}
+          <div className="rounded-lg border-2 border-emerald-500 bg-emerald-50 px-3 py-2.5 text-center dark:border-emerald-400 dark:bg-emerald-950/50">
+            <div className="text-xs font-semibold text-slate-900 dark:text-white">
+              Answer token
+            </div>
+            <div className="text-[11px] text-slate-600 dark:text-slate-300">
+              hop 2: linked fact
+            </div>
+          </div>
+        </div>
+
+        <svg viewBox="0 0 620 205" className="hidden h-auto w-full sm:block" aria-hidden="true">
           {/* Visual arm row */}
           <g opacity={arm === "visual" ? 1 : 0.45}>
             {/* Image tile */}
