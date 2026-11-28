@@ -68,7 +68,7 @@ function Navbar({ darkMode, setDarkMode }) {
 
   return (
     <nav aria-label="Main" className="relative mx-auto flex h-header max-w-[80rem] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-      <Link to="/" className="group flex min-w-0 items-center gap-3" aria-label="Noor El Alfi — home">
+      <Link to="/" onClick={menuOpen ? closeMobileMenu : undefined} className="group flex min-w-0 items-center gap-3" aria-label="Noor El Alfi — home">
         <span className="flex h-10 w-10 flex-none items-center justify-center overflow-hidden rounded-lg bg-[#111711] shadow-sm ring-1 ring-white/10 transition-transform duration-200 group-hover:-rotate-3">
           <img src={logo} alt="" width="40" height="40" className="h-full w-full object-cover" />
         </span>
