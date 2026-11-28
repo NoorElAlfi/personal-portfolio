@@ -1,7 +1,7 @@
 import React from 'react';
 import ChatMount from './ChatMount';
 
-const footerLink = 'inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-ink';
+const footerLink = 'footer-contact-link inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-ink';
 
 function Footer() {
   return (
@@ -14,9 +14,9 @@ function Footer() {
               <p className="mt-1.5 font-mono text-micro uppercase tracking-[0.14em] text-faint">© {new Date().getFullYear()} · AI / Security / Research</p>
             </div>
             <nav aria-label="Contact" className="flex flex-wrap gap-x-5 gap-y-1">
-              <a href="https://www.linkedin.com/in/noor-el-alfi-527a1a20a/" target="_blank" rel="noopener noreferrer" className={footerLink}>LinkedIn <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/NoorElAlfi" target="_blank" rel="noopener noreferrer" className={footerLink}>GitHub <span aria-hidden="true">↗</span></a>
-              <a href="mailto:noor.alfi@gmail.com" className={footerLink}>Email <span aria-hidden="true">↗</span></a>
+              <a href="https://www.linkedin.com/in/noor-el-alfi-527a1a20a/" target="_blank" rel="noopener noreferrer" className={footerLink}>LinkedIn</a>
+              <a href="https://github.com/NoorElAlfi" target="_blank" rel="noopener noreferrer" className={footerLink}>GitHub</a>
+              <a href="mailto:noor.alfi@gmail.com" className={footerLink}>Email</a>
             </nav>
           </div>
         </div>

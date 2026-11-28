@@ -29,7 +29,7 @@ function Education() {
             </div>
             <p className="mt-4 leading-7 text-muted">{edu.degree}</p>
             <div className="mt-5 flex flex-col gap-2 border-t border-line pt-4 text-sm sm:flex-row sm:items-center sm:justify-between">
-              <span className="font-mono text-xs text-faint">{edu.gpa}</span>
+              <p className="font-mono text-xs text-faint">{edu.gpa}</p>
               <span className="font-mono text-xs font-semibold text-brand-700 dark:text-brand-300">{edu.duration}</span>
             </div>
           </Card>

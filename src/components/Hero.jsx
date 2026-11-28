@@ -72,7 +72,7 @@ function Hero() {
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-muted">
             <a href="https://github.com/NoorElAlfi" target="_blank" rel="noopener noreferrer" className="py-2 underline decoration-line underline-offset-4 transition-colors hover:text-ink">GitHub <span aria-hidden="true">↗</span></a>
             <a href="https://www.linkedin.com/in/noor-el-alfi-527a1a20a/" target="_blank" rel="noopener noreferrer" className="py-2 underline decoration-line underline-offset-4 transition-colors hover:text-ink">LinkedIn <span aria-hidden="true">↗</span></a>
-            <span className="text-xs font-normal text-faint">Languages: English, Arabic, German</span>
+            <p className="text-xs font-normal text-faint">Languages: English, Arabic, German</p>
           </div>
         </div>
 

@@ -198,6 +198,11 @@ details[id],
     color-mix(in srgb, var(--surface) 68%, transparent);
 }
 
+.footer-contact-link::after {
+  content: "↗" / "";
+  line-height: 1;
+}
+
 .nav-link {
   position: relative;
   display: inline-flex;
