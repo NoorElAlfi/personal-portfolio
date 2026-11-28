@@ -7,14 +7,14 @@ const experiences = [
   {
     title: 'QA Automation Engineer',
     org: 'Miipe',
-    duration: '12/2025 - Present',
+    duration: '12/2025 - 11/2026',
     promotion: {
       from: 'QA Analyst',
       fromDuration: '06/2025 - 12/2025',
       text: 'Promoted to QA Automation Engineer within six months of joining, by proactively pursuing automation opportunities beyond assigned scope.',
     },
     description:
-      "Use AI-assisted (GitHub Copilot, Google AI) selector generation to accelerate Selenium/PyAutoGUI test-script authoring across 30+ automated enterprise workflows spanning web, desktop, and API layers. Validated Amdocs and Oracle Siebel CRM for one of Canada's largest telecom providers, identifying 50+ defects prior to production release across a 100k+ customer base.",
+      "Used AI-assisted (GitHub Copilot, Google AI) selector generation to accelerate Selenium/PyAutoGUI test-script authoring across 30+ automated enterprise workflows spanning web, desktop, and API layers. Validated Amdocs and Oracle Siebel CRM for one of Canada's largest telecom providers, identifying 50+ defects prior to production release across a 100k+ customer base.",
     feature: {
       heading: 'Built a CLI that generates our test cases without the UI',
       body: "Wrote a command-line tool for Miipe's test-automation platform that creates and edits test cases from YAML, so they can be generated in bulk instead of built click by click in the web UI. In a tenant the dev team set up for me, it generated 40+ test cases without opening the UI once. Claude Code, driving the tool, wrote an 8-step end-to-end purchase test from plain words that passed on the platform's executor, and repaired a broken test. playwright-cli rehearses tests in a real browser, so a wrong selector is caught before a long run.",

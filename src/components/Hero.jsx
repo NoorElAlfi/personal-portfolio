@@ -41,13 +41,15 @@ function Hero() {
       </h1>
 
       <p className="max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
-        QA Automation Engineer at Miipe. Outside of work, I build local, agentic LLM tooling
-        (VS Code extensions, prompt-optimization pipelines). My research sits at the
-        intersection of security, reinforcement learning, and AI: I'm completing a
-        research-based M.Sc. in AI and Cybersecurity at Queen's University (NSERC CREATE program,
-        thesis defense pending), building an emulated cyber-operations gym that trains
-        reinforcement-learning agents for autonomous cyber operations. Previously I did
-        adversarial red-teaming against frontier LLMs at Scale AI.
+        I build and evaluate agentic AI systems, with a focus on security, and I'm looking for
+        AI engineer/researcher and security roles. My work includes a test-authoring CLI that
+        generated 40+ test cases from YAML without opening the UI, a security-log pipeline that
+        parses 96,000 lines a second, and local LLM tooling. I'm completing a research-based
+        M.Sc. in AI and Cybersecurity at Queen's University (NSERC CREATE Cybersecurity Program).
+        My thesis is defended and I expect to graduate in May 2027. The thesis, EMU, is a cyber
+        attack/defense emulation gym that trains reinforcement-learning agents for autonomous cyber
+        operations. Previously I did adversarial red-teaming against frontier LLMs at Scale AI, and
+        most recently I was a QA Automation Engineer at Miipe.
       </p>
 
       <ul className="grid w-full max-w-4xl grid-cols-2 gap-3 pt-2 lg:grid-cols-4">

@@ -8,9 +8,8 @@
   description: 'Where adversarial ML and cyber-operations research meet: continuing the jailbreak/red-teaming work from Scale AI, the autonomous cyber-agent "gym" research from the EMU thesis, and a new project idea: a local tool that reads a coding agent''s full session, not one tool call at a time, and flags multi-step attack-shaped sequences and goal drift, the way a SOC analyst reviews a session log rather than approving commands one by one.'
   source_ids: []
   updated: null
-- id: jev
-  title: JEV Experimentation
-  description: 'JEV, a family of specialized "system one" decision-making models, and the current focus of hands-on experimentation: a Werewolf toy benchmark where a local LLM plays every character while Jev scores each statement for suspicion and votes out the most suspicious player each round, testing whether Jev catches werewolves more often than chance; plus applying Jev, with Semif as its open-source counterpart, to SIEM Guard.'
-  source_ids:
-    - 2026-09-26-jev-experiments
-  updated: 2026-09-26
+- id: mech-interp
+  title: Mechanistic interpretability and the J-lens
+  description: 'Active reading and tinkering, not expertise: circuits and features, sparse autoencoders, and the Jacobian lens (J-lens) from Gurnee, Sofroniew and Lindsey (2026), which maps a residual-stream state at any layer into the final-layer basis to read what the model is disposed to say. I am applying it to whether visual content reaches a vision-language model''s verbalizable workspace.'
+  source_ids: []
+  updated: null

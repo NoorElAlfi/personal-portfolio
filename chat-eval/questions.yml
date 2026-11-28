@@ -468,7 +468,7 @@
   kind: answer
   question: Why do you want to switch from QA?
   urls: ["/#faq-why-ai-security"]
-  contains: ["passion"]
+  contains: ["AI and security"]
 
 - set: faq-paraphrase
   kind: answer
