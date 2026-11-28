@@ -1,0 +1,66 @@
+import TrialTimeline from "../../components/posts/emu-defender/TrialTimeline";
+import EvidencePipeline from "../../components/posts/emu-defender/EvidencePipeline";
+import AdjudicationGrid from "../../components/posts/emu-defender/AdjudicationGrid";
+import ProvenanceLoop from "../../components/posts/emu-defender/ProvenanceLoop";
+
+EMU is a cyber attack and defense emulation gym I built for my M.Sc. thesis. The defender study inside it asks one narrow question: given only the evidence a real security operations centre (SOC) would see, how well does an automated defender judge what happened on a monitored host? The defenders run from simple rules to LLM-based analysts. I have no results to report here. The pipeline is built and hardened, live trials are under way, and the analysis rules are being frozen before scoring; the findings are reserved for the forthcoming papers. What I can describe is the machinery that has to be right before any score means anything.
+
+## What it does
+
+Each trial deploys an isolated lab with four parts: a vulnerable service on a monitored host, an attacker, a benign client, and a SOC host. The defender runs on the SOC host and sees only what arrives there. The stimulus is benign-only traffic, an attack built to fail, or an attack that can compromise the host. The driver hooks into the deployment's lifecycle events instead of sleeping for a fixed time, so it starts from what the lab is actually doing rather than from a guess about how long startup takes.
+
+The evidence window opens only when the service is ready, and only after a settle period. It always runs its full fixed length. That is the point: a trial where the attack fails and a trial where it succeeds should look the same from outside, with the same benign traffic and the same sequence of events. At the deadline the attacker is killed, so a compromise outside the window cannot be counted. Evidence is captured before teardown, and each capture layer degrades independently.
+
+<TrialTimeline />
+
+This post is not a leaderboard. Each defender arm sees the same evidence and is asked to say what happened; the harness is responsible for making that evidence honest.
+
+## The problem
+
+Evaluating defenders on emulated attacks is easy to get subtly wrong, and every mistake looks like a measurement. Ground truth can leak into the evidence the defender reads. Trial timing can give away the outcome. Missing telemetry can be read as "nothing happened". A label can rest on a single unreliable signal. Any of these turns a score into an artifact of the harness.
+
+Most of the work in the study was not the attack. It was making the label, the evidence, and the provenance trustworthy enough that a defender's score could be argued about on its merits.
+
+## How evidence is captured and normalized
+
+Every trial includes scripted benign traffic, so an attack always sits among ordinary activity. The benign plan is validated before it runs: read-only verbs, fixed arguments, internal destinations only. It depends on the target and a seed, never on the trial's class, so the traffic cannot quietly differ between a benign trial and an attack trial.
+
+Packets are captured on the lab's virtual bridge from a throwaway helper with minimal capabilities. Only headers are kept, and they are reduced to flow records. On the endpoint, a custom Velociraptor client-event artifact polls processes and connections on a short clock. Service logs and container output are copied out with per-container UTC offsets and read provenance. Process and socket snapshots give an independent reference for the same window.
+
+A normalizer turns that raw capture into a versioned, model-readable bundle with three layers: application, endpoint, and network. It applies the trial's time window, deduplicates by process lifetime, by conversation, and by repeated log text, masks ephemeral ports, and replaces every host and address with a per-bundle pseudonym. Truth records live apart from the bundles. A schema rejects evaluator-only keys at any depth, and a leakage gate searches the free text for truth values.
+
+<EvidencePipeline />
+
+All defender arms read the same bundles: non-learned and learned baselines, LLM defenders, and a hybrid arm. In the hybrid arm, deterministic rules parse log lines first, and every value a rule claims has to appear in the sanitized text. Layer-ablation views are run from the same bundles, so a change in a defender's answer can be traced to a layer rather than to a different input.
+
+## How ground truth is adjudicated
+
+The label uses two independent signals: a confirmed attacker session and a reverse connection seen in the flow records. A trial is compromised only when both are present. If exactly one is present, the label is attempted-failed, the case is flagged as a disagreement, and it is kept for a later sensitivity re-score. If a signal is unknown, for example a capture that saw no packets at all, the label is pending. It is never guessed.
+
+<AdjudicationGrid />
+
+The two signals fail in different ways, which is why neither is allowed to decide alone. A session can be confirmed while the network record of it is missing, and a reverse connection can be seen without the session evidence that explains it. Keeping those cases as disagreements, rather than resolving them by preference, makes the uncertainty visible in the dataset instead of hiding it in a label.
+
+Infrastructure failures are recorded separately and excluded from scoring, so a broken lab does not get counted as either a failed attack or a failed defense.
+
+## What made it hard to get right
+
+The first tests ran against fakes and passed. The first live trials did not pass, starting with agent enrolment, which needed a fallback registration mode. Live smoke runs became mandatory after that, because a fake can agree with a bug that a real lab will not.
+
+Absence is not evidence. An empty capture now means "unknown", not "no attack", so a trial with missing telemetry is pending rather than confidently labelled. Trial size caps correlated with the label, which is the same leak in a different place. Flows were regrouped by conversation, and the caps now keep fair shares across item types instead of truncating whichever evidence arrived last. Startup noise could crowd out the attack evidence, which is why the window anchors on service readiness and waits through a settle period.
+
+Hosted LLM calls are gated twice: by an approved call count and by a counting transport. A refusal stops the batch. Several review rounds, including independent cross-model code reviews, each reopened the driver. The changes above are part of what came out of that.
+
+## Provenance
+
+Every normalization input is saved as a self-contained snapshot with code hashes. Replay must rebuild the bundle byte for byte. If it cannot, the bundle is not evidence of anything.
+
+<ProvenanceLoop />
+
+## Scope and limits
+
+There are no results, scores, or comparisons between defenders in this post. The pipeline is built and hardened, live trials are under way, and the rules are being frozen before scoring; the findings belong in the forthcoming papers.
+
+What the work supports is narrower: trials that do not give away their outcome, evidence that does not contain its own label, and labels that can be re-checked when the two signals disagree. That is the part I would want a reviewer to attack first.
+
+EMU is the thesis work for my M.Sc. in AI and Cybersecurity at Queen's University, through the NSERC CREATE Cybersecurity Program. The thesis is defended and I expect to graduate in May 2027.

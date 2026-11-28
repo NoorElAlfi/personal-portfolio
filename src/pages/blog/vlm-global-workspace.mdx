@@ -1,0 +1,77 @@
+import LensPipelineDiagram from "../../components/posts/vlm-global-workspace/LensPipelineDiagram";
+import TwoHopTrialDiagram from "../../components/posts/vlm-global-workspace/TwoHopTrialDiagram";
+import RemoveAndRescueDiagram from "../../components/posts/vlm-global-workspace/RemoveAndRescueDiagram";
+import OutcomeTableDiagram from "../../components/posts/vlm-global-workspace/OutcomeTableDiagram";
+
+I designed a causal study to test whether what a vision-language model sees enters the same internal "verbalizable workspace" as what it reads, and whether the model reasons through that workspace rather than around it. This post covers the study design and method only: there are no confirmatory results to report yet, and running the confirmatory study is future work.
+
+## What the study tests
+
+Recent interpretability work on language models found evidence of a verbalizable workspace: a set of internal directions, tied to words, where intermediate thoughts become readable and are reused by later computation. A tool called the Jacobian lens, or J-lens, reads those directions. All of that work used text input.
+
+I wanted to ask the same question when content arrives as pixels through a vision encoder. Suppose a vision-language model sees an object that nobody names in the prompt. Two things could happen. The object's concept might land in the same word-aligned directions that carry text-derived thoughts, and the model might reason through them to reach an answer. Or vision might steer the answer through a side route that never uses those word-aligned directions at all.
+
+This question matters in two places. For interpretability, it tests whether a "global" workspace in a multimodal model is actually shared across input modalities, or whether visual processing stays separate until the final output. For AI welfare research, access to a global workspace is one of the functional conditions that theories of consciousness put weight on. Asking a model about its own experience cannot settle whether perception-like content reaches that workspace; the question is about internal routing, and everything in this study concerns functional access, not experience.
+
+## How it works
+
+### Reading the workspace with the J-lens
+
+At any intermediate layer, the J-lens takes a residual-stream vector, maps it into the final layer's basis using an averaged Jacobian, and decodes it with the unembedding matrix. The output is the set of words that internal state is disposed to make the model say.
+
+<LensPipelineDiagram />
+
+Instead of tracking token rank, which saturates near the top of the vocabulary, the primary readout is a margin score. I reserve "in the workspace" for a concept's sparse decomposition over lens directions, which I call its *J-component*. The leftover part of a linear probe for the same concept is called the *remainder*.
+
+### The visual two-hop trial
+
+To test whether the model routes visual concepts through this workspace, the study uses a visual two-hop task. The model sees an image and answers a question about a fact linked to the depicted object, where the image itself does not show that fact. Answering requires an unspoken intermediate: the identity of the thing in the image. Stimulus names are restricted to single-token words, because the lens reads only single tokens.
+
+<TwoHopTrialDiagram />
+
+Each visual trial is paired with a text-supplied arm that asks the same question with the intermediate named directly in the prompt. That arm acts as a positive control, confirming the model knows the target fact when the intermediate does not have to be inferred from pixels.
+
+### Removal and rescue
+
+The intervention centres on removing the intermediate's J-component and then attempting to rescue the answer. In the removal condition, the intermediate's J-component is clamped to a neutral reference value at every token position from the first image token onward, across a band of layers.
+
+In the rescue conditions, those coordinates are written back into the clamped band from one of four sources: a different picture of the same class, a text prompt naming the concept, a wrong class, or a random pattern of equal norm.
+
+<RemoveAndRescueDiagram />
+
+### Pre-declared readings and controls
+
+To avoid interpreting patterns after the fact, the study fixes four pre-declared readings and their thresholds before any confirmatory data is collected:
+
+- **Routed:** removing the J-component hurts the answer, same-class and text-sourced rescue restore it, and wrong-class rescue pushes the model toward the wrong class's answer.
+- **Readable but not needed:** the intermediate shows up under the lens, yet the answer survives removing its J-component.
+- **Bypass:** removing the J-component does nothing, while removing the remainder hurts the answer.
+- **Mixed:** both the J-component and the remainder carry causal weight.
+
+<OutcomeTableDiagram />
+
+Alongside the text-supplied positive control, the design includes sham removal, source-absent swaps, decoy image pairs with matched colours so probes cannot ride on low-level visual cues, a prior-only arm, competence checks on the target fact, and evaluation over the full output distribution rather than accuracy alone.
+
+## Decisions and what I ruled out
+
+**Removal and rescue replaced swap as the main measure.** My first draft used a swap design: overwrite the intermediate representation and check whether the model's answer follows. Two independent red-team critiques showed the gap in that logic. A successful swap proves the answer *can be steered* through that direction; it does not prove the model normally *went through* that representation on an unperturbed run. Switching the primary test to removal plus targeted rescue closes that gap.
+
+**Margin score replaced rank.** Rank compresses differences once a token enters the top few candidates. A margin score stays sensitive across the distribution, which matters when comparing subtle shifts under removal and rescue.
+
+**Unspoken intermediates are single tokens.** Multi-token words split across positions and complicate both the lens readout and the clamping window. Restricting stimuli to single-token names keeps the intervention aligned with what the J-lens can actually read.
+
+## What is hard, and how the design handles it
+
+**The lens was fitted on text only.** At image-token positions, a text-fitted J-lens operates outside its training distribution. A low readout there could mean the concept is absent from the workspace, or simply that the lens cannot read image positions. To separate those two possibilities, a validity gate runs before any reading is accepted: the readout must separate target images from unrelated images, agree with an independent linear probe, and show that each intervention moves the coordinates it targets. A planned follow-up fits a lens on mixed image and text input directly.
+
+**Depth cannot be borrowed.** The layer band where a verbalizable workspace appears in text-only models cannot be assumed for a vision-language model, or even across arms of the same model. Readout bands and intervention windows are set per model and per arm using a depth sweep on calibration images alone, kept separate from the evaluation set.
+
+**Tautology risk.** Any concept name the model is already about to print at the output is readable by construction. Single-answer trials and the never-named design ensure the intermediate itself is never spoken, so readability cannot be an artifact of the final token.
+
+**Tight hardware.** Running causal interventions on vision-language models under constrained memory requires loading one tensor at a time under a time guard, with cryptographic hash checks on both the model weights and the lens weights before any run is trusted.
+
+## Scope and limits
+
+The study design is complete and has been red-teamed. A small exploratory pilot has run on an open-weight vision-language model using a simplified intervention.
+
+Everything beyond that remains future work: the full confirmatory study on a larger model, the complete removal-and-rescue intervention, the mixed-input J-lens follow-up, and replication across model families. Nothing in this post reports confirmatory findings, and whether visual content is genuinely routed through a shared verbalizable workspace is still an open empirical question.

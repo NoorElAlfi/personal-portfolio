@@ -33,6 +33,7 @@ const ALIASES = {
   school: ["university", "queen"], degree: ["msc", "bachelor"], university: ["queen"],
   contact: ["email", "linkedin", "github"], reach: ["email", "linkedin", "github"],
   accuracy: ["solves", "score"], skills: ["python", "docker"],
+  emu: ["emulation", "gym"],
 };
 
 export function normalize(text) {

@@ -32,7 +32,7 @@ chunk, and the button appears only when the build published `chat-index.json`.
 | Guard against leaks | same script | Fails the build if anything private appears in the output: private repo handles (`agents/repos.txt`), the local private registry, private journal ids, commit hashes, summaries and distinctive slug words. A name the public site already uses is not a marker (the private `siem-guard` repo shares a slug with a public post). |
 | Publish the index | `npm run build` (the `postbuild` step) | Writes `dist/chat-index.json` (about 105 kB) on every build unless `CHAT_ENABLED=false` is set, in which case nothing is written, a stale file is removed and the button does not render. |
 | Search | `src/lib/chatSearch.js` | Runs in the browser. Stop words, light stemming, a small alias table, one-letter typo tolerance, BM25 with heading matches boosted. A passage is trusted only if it covers at least 60% of the question's weight; words the site never uses count against it. Questions asking for a phone number, address, salary and similar get a specific refusal. |
-| Show | `src/components/ChatWidget.jsx` | Plain React elements. Nothing from a question or a passage is ever parsed as HTML, so there is nothing to inject into. Keyboard operable, labelled dialog, polite live region. |
+| Show | `src/components/ChatWidget.jsx` | Starter questions cover Paper Updater, the VLM workspace study, EMU defenders and expected graduation. Answer cards lead with a linked source heading and quote the verbatim passage. Plain React elements: nothing from a question or a passage is ever parsed as HTML. Keyboard operable, labelled dialog, polite live region. |
 
 ### Re-indexing
 
@@ -51,7 +51,7 @@ chunk, and the button appears only when the build published `chat-index.json`.
 as it is now: factual questions (the answer must come from a stated page and contain stated
 text), questions that must be declined (off-topic, personal, private-project names) and
 injection attempts. The questions are in sets written at different times (`tuning`, `heldout`,
-`fresh`, `broad`, `faq-paraphrase`, `unseen`, `unseen2`, `unseen3`), because a set you tuned against
+`fresh`, `broad`, `faq-paraphrase`, `unseen`, `unseen2`, `unseen3`, `unseen4`), because a set you tuned against
 says little about questions you have not seen. Judge a change against a set written before it and
 read once, not against an old one; to compare two versions of `src/lib/chatSearch.js`, point
 `CHAT_SEARCH` at a copy and run the eval for each. Add `--verbose` to see the passage returned for each, `--set <name>` to run one set.

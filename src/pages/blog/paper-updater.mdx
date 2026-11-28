@@ -1,0 +1,58 @@
+import EvaluationExplorer from "../../components/posts/paper-updater/EvaluationExplorer";
+import PipelineDiagram from "../../components/posts/paper-updater/PipelineDiagram";
+import VerificationLoop from "../../components/posts/paper-updater/VerificationLoop";
+
+I built Paper Updater as a local research radar that measures its picks against retrieval baselines and human labels, and grounds summaries claim by claim. It turns my research interests into a bounded digest of papers and repositories. Its initial replay caught 143/404 gold outcomes against 6 for Hugging Face upvotes, but did not establish superiority over BM25 or embeddings.
+
+## Results
+
+- **Historical retrieval:** the initial replay without a judge caught 143/404 gold outcomes, versus 6 for Hugging Face upvotes (p &lt; 0.001), 130 for embeddings (p = 0.15), and 142 for BM25 (p = 1.00). These figures come from the historical evaluation documentation.
+- **Model screening:** a selected historical sample caught 27/53 gold outcomes with DeepSeek, 23/53 without judging, and 16/53 with embeddings. The judge evaluation records Holm-adjusted p = 0.0255 against embeddings; day-clustered adjustment raised it to 0.0977.
+- **Blind human labels:** the live pilot’s agreement report records 23/25 relevant digest picks (92%), but only 36/50 binary judge–user matches (72%). Topic κ ranged from −0.190 to 0.412, below the 0.6 target.
+
+<EvaluationExplorer />
+
+I kept these measurements separate because they answer different questions. Later references and citations are proxies for what deserved attention. Blind labels ask whether the picks match my interests. Agreement asks whether the judge and I make the same decision, rather than whether a filtered digest contains useful papers. Shortlist filtering and class imbalance limit what the live figures establish.
+
+## The problem
+
+I wanted to follow several research areas without reading every abstract or letting popularity stand in for relevance. A paper can be widely liked and still miss the question I am working on. A less visible repository can be relevant without having accumulated many stars.
+
+The workflow needed to explain a selection, keep a reading list, and leave enough evidence to test the recommendation later. A digest is only the visible end of that process. I also needed to ask whether retrieval, model screening, or personal feedback was responsible for a pick, and whether the summary actually followed from the paper.
+
+## Decisions and what I ruled out
+
+**Popularity is a signal, not the relevance rule.** I combined lexical retrieval with embeddings and feedback instead of relying on upvotes. The historical comparison supports the gap against the upvote baseline. It does not justify saying that adding retrieval signals beat BM25 or embeddings alone. Keeping those baselines visible makes the extra machinery answerable to a simpler approach.
+
+**The judge has to earn its place.** It receives titles and abstracts and returns structured relevance, significance, and explanations. Those judgments blend with retrieval scores and downweight off-topic items. The selected replay is encouraging, but the day-clustered result and weak human agreement leave its reliability unresolved. I treat the explanation as something I can inspect, not as proof of a good recommendation.
+
+**A shorter shortlist needs replay evidence.** Cached ablation reproduced the original ranking and selection signatures across 60 topic-days with zero new LLM calls. In the shortlist analysis, 10 caught 28/53 gold outcomes versus 27/53 for 40. That does not establish equivalence. It does show why I can inspect a cheaper configuration using recorded evidence rather than paying for fresh judgments every time I revisit a setting.
+
+**Exploration is explicit.** The ranking code includes maximal marginal relevance, which reduces redundancy, and Beta-posterior Thompson sampling for exploration. The current daily configuration disables within-topic exploration and uses a dedicated adjacent-interest lane. Those are distinct choices; the existence of an exploration algorithm does not mean it is active in every digest.
+
+## How it works
+
+The source layer harvests arXiv metadata for configured subject sets, preserves first-posting dates, and excludes withdrawals. Hugging Face adds upvotes and code links. GitHub supplies repository discovery, star snapshots, and historical events from GH Archive. Semantic Scholar provides citations and references for evaluation.
+
+<PipelineDiagram />
+
+For papers, BM25 searches titles and abstracts while normalized local bge embeddings capture semantic similarity. Topic profiles use descriptions, seed papers, and liked papers. Logistic regression can add preference scores. Weighted reciprocal rank fusion combines ranked lists by summing each signal’s weight divided by a smoothing constant plus its rank. Repository ranking combines topical similarity with age-normalized star velocity.
+
+The current judge shortlist is 10 per topic/lane. Daily allocation applies topic shares and quality gates under a 20-paper ceiling, with diversity handled through maximal marginal relevance. These are current configuration values, not the settings behind every historical result.
+
+Summary generation reads LaTeX archives in memory and falls back to abstracts. Each structured claim carries section and quote evidence. Near-verbatim matching checks the quoted text, and a model entailment check tests whether it supports the claim. Failures go through repair and another check. The current setup uses DeepSeek for generation and Codex for verification, allowing 8 fresh summaries per digest.
+
+<VerificationLoop />
+
+The current faithfulness artifact records 27 papers and 197/215 supported first-pass claims (91.6%), reaching 215/215 after repair (100%). The documentation instead describes an earlier 26-paper audit with 193/207 (93.2%) against a 95% target. I am preserving that discrepancy rather than presenting the reports as one consistent result. Repair sees verifier feedback, so the final pass is not independent confirmation.
+
+SQLite keeps papers, embeddings, timestamped signals, repositories, citations, ratings, summaries, and reading states, alongside runs, candidates, ranks, selections, and slots. It uses write-ahead logging. Model responses are cached by provider, model, prompt, and schema, with bounds on uncached requests. That record supports replay and lets me inspect how the digest was assembled.
+
+The local dashboard exposes filters, explanations, ratings, reading controls, blind labeling, and persistent dark mode. Renderers produce email and Obsidian notes. The command-line workflow supports dry runs, historical backtests, agreement checks, summary audits, and email previews. I inspected tests covering ranking primitives, strict judge failures, cohort separation, quality gates, and UI behavior; I did not execute those tests.
+
+## Scope and limits
+
+- This remains a local MVP. Fresh post-calibration validation, sustained measurement of reading usefulness, scheduling, and verified email delivery remain outstanding. Current quality gating and topic expansion differ from the historical evaluation configuration.
+- Historical backtests disable personal ratings and compare hybrid, embedding, BM25, upvote, and random strategies against later survey references and citation outcomes. Venue acceptance supplements software-security survey gold. Judged replays risk hindsight bias, and gold sets carry vocabulary and coverage biases.
+- OpenReview is unwired, and arXiv coverage misses venue-only work. The available sources therefore limit what can enter the radar before ranking begins.
+- Verification covers structured claims, not independently the TL;DR. Email and the dashboard filter unsupported claims; Obsidian notes retain them with warnings. The audit measures support under this verifier, not a guarantee that every summary is true.

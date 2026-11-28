@@ -1,6 +1,45 @@
+- slug: paper-updater
+  title: "Paper Updater: 143 of 404 gold outcomes, but BM25 and embeddings stayed close"
+  summary: "I built a local research radar that turns my interests into a bounded digest of papers and repositories; its first replay caught 143 of 404 gold outcomes against 6 for upvotes, while BM25 and embeddings stayed close."
+  tags:
+    - research-tools
+    - retrieval
+    - evaluation
+    - llm
+  file: paper-updater.mdx
+  date: 2026-11-27
+  project: paper-updater
+  source_ids: []
+  generated: false
+- slug: vlm-global-workspace
+  title: "VLM Global Workspace: a removal-and-rescue test for visual thought"
+  summary: "I designed a causal study to test whether what a vision-language model sees reaches the same verbalizable workspace as what it reads; the post covers the design and pre-declared readings only, with confirmatory results still future work."
+  tags:
+    - mechanistic-interpretability
+    - ai-safety
+    - vision-language
+    - research-design
+  file: vlm-global-workspace.mdx
+  date: 2026-11-27
+  project: vlm-global-workspace
+  source_ids: []
+  generated: false
+- slug: emu-defender
+  title: "EMU Defender: an evidence-only harness for automated SOC defenders"
+  summary: "I built the defender study inside EMU, my M.Sc. thesis gym, so automated defenders see only SOC-visible evidence and the harness cannot leak the label; live trials are under way and the post reports no results."
+  tags:
+    - security
+    - autonomous-cyber-defense
+    - evaluation
+    - llm
+  file: emu-defender.mdx
+  date: 2026-11-27
+  project: emu-defender
+  source_ids: []
+  generated: false
 - slug: test-authoring-cli
-  title: "Test-authoring CLI at Miipe: 40+ test cases generated from YAML without the UI"
-  summary: "At Miipe I built a CLI that generates test cases from YAML, 40+ in a tenant of my own; Claude Code used it to write an 8-step purchase test that passed and to repair a broken test for $0.09."
+  title: "Test-authoring CLI at Miipe: 100+ test cases generated from YAML without the UI"
+  summary: "At Miipe I built a CLI that generates test cases from YAML, 100+ in a tenant of my own; Claude Code used it to write an 8-step purchase test that passed and to repair a broken test for $0.09."
   tags:
     - agents
     - playwright

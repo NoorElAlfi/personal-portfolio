@@ -1,13 +1,61 @@
-- id: test-authoring-cli
-  title: Test-Authoring CLI (built at Miipe)
-  tag: Test Automation, Agentic Tooling, Playwright
-  description: "A command-line tool I built at Miipe that generates test cases for our test-automation platform from YAML instead of the web UI. In a tenant the dev team set up for me it generated 40+ test cases without opening the UI once, and Claude Code used it to write an 8-step purchase test from plain words that passed on the executor, then repaired a broken test for $0.09. playwright-cli rehearses tests in a real browser and lets the model check selectors before it writes them."
+- id: paper-updater
+  title: Paper Updater — a local research radar
+  tag: AI Research, Retrieval, LLM Evaluation
+  description: "I built a local research radar that turns my research interests into a bounded digest of papers and repositories: BM25, local bge embeddings and a structured relevance judge fused into one ranking, with a SQLite record of signals, runs and picks so every selection can be replayed. Its first replay caught 143 of 404 gold outcomes, against 6 for Hugging Face upvotes, while BM25 and embeddings reached 142 and 130; I do not claim the extra machinery beat simpler retrieval. I check summaries claim by claim against quoted evidence, reaching 215/215 supported claims after repair."
   status: active
   visibility: public
   repo: null
   featured: true
-  rank: 1
-  headline: "40+ test cases generated from YAML without the UI; an agent-written 8-step test passed in 40 seconds."
+  rank: 2
+  headline: "Its first replay caught 143 of 404 gold outcomes against 6 for upvotes, while BM25 and embeddings stayed close."
+  started: null
+  last_activity: 2026-11-27
+  highlights: []
+  links:
+    - label: Read the write-up
+      to: /blog/paper-updater
+- id: vlm-global-workspace
+  title: VLM Global Workspace — a causal study
+  tag: Mechanistic Interpretability, AI Safety, Research Design
+  description: "I designed a causal study that asks whether what a vision-language model sees enters the same verbalizable workspace as what it reads. A text-fitted Jacobian lens reads a concept's J-component, a visual two-hop task supplies an unspoken intermediate, and removal plus targeted rescue tests whether the model routes through that workspace or around it. I report the design, the pre-declared readings and the red-team changes only: a small pilot has run, and the confirmatory study is future work."
+  status: active
+  visibility: public
+  repo: null
+  featured: true
+  rank: 5
+  headline: "A pre-declared removal-and-rescue design for testing whether visual content is routed through a verbalizable workspace."
+  started: null
+  last_activity: 2026-11-27
+  highlights: []
+  links:
+    - label: Read the write-up
+      to: /blog/vlm-global-workspace
+- id: emu-defender
+  title: EMU Defender Study
+  tag: M.Sc. Thesis, Autonomous Cyber Defense, Security Evaluation
+  description: "I built the defender study inside EMU, my M.Sc. thesis gym: an isolated lab where a vulnerable service, an attacker, a benign client and a SOC host produce evidence, and automated defenders from rules to LLM analysts see only what a SOC would see. Trials hide their outcome, a label needs two independent signals, and a leakage gate keeps ground truth out of the evidence bundle. I describe the machinery that has to be right before a score means anything; live trials are under way and I report no results yet."
+  status: active
+  visibility: public
+  repo: null
+  featured: true
+  rank: 3
+  headline: "An evidence-only benchmark for automated defenders, built so the harness cannot leak the label."
+  started: null
+  last_activity: 2026-11-27
+  highlights: []
+  links:
+    - label: Read the write-up
+      to: /blog/emu-defender
+- id: test-authoring-cli
+  title: Test-Authoring CLI (built at Miipe)
+  tag: Test Automation, Agentic Tooling, Playwright
+  description: "A command-line tool I built at Miipe that generates test cases for our test-automation platform from YAML instead of the web UI. In a tenant the dev team set up for me it generated 100+ test cases without opening the UI once, and Claude Code used it to write an 8-step purchase test from plain words that passed on the executor, then repaired a broken test for $0.09. playwright-cli rehearses tests in a real browser and lets the model check selectors before it writes them."
+  status: active
+  visibility: public
+  repo: null
+  featured: true
+  rank: 4
+  headline: "100+ test cases generated from YAML without the UI; an agent-written 8-step test passed in 40 seconds."
   started: null
   last_activity: 2026-10-23
   highlights: []
@@ -22,7 +70,7 @@
   visibility: public
   repo: null
   featured: true
-  rank: 3
+  rank: 6
   headline: "Held-out retrieval from 4 of 20 to 18 of 20 on questions written after the changes."
   started: null
   last_activity: 2026-10-12
@@ -38,7 +86,7 @@
   visibility: public
   repo: null
   featured: true
-  rank: 4
+  rank: 7
   headline: "3.6% on 3,000 unseen clues, up from 1.0% for the first SFT model, scored with 95% bootstrap confidence intervals."
   started: null
   last_activity: 2026-10-12
@@ -154,7 +202,7 @@
   visibility: public
   repo: NoorElAlfi/siem-guard-code
   featured: true
-  rank: 2
+  rank: 1
   headline: "Rule-first parsing at 96,000-98,000 lines/s against roughly 1 on the LLM path; ssh gate leak cut from 1.6-2.2% to 0.00%."
   started: null
   last_activity: 2026-09-20

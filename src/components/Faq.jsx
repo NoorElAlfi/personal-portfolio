@@ -32,42 +32,39 @@ function Faq() {
   }, [hash]);
 
   return (
-    <section id="faq" className="py-12">
-      <details className="group/faq mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600">
+    <section id="faq" aria-labelledby="faq-title" className="site-section py-14 sm:py-20">
+      <div className="section-heading mb-8 border-t border-line pt-5">
+        <span className="eyebrow">07 / Hiring details</span>
+      </div>
+      <details className="faq-shell group/faq rounded-2xl border border-line bg-surface shadow-card">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 sm:p-7">
           <div>
-            <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Hiring FAQ</h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <h2 id="faq-title" className="text-section font-bold tracking-[-0.035em] text-ink">Hiring FAQ</h2>
+            <p className="mt-2 text-sm text-muted">
               Short answers to the usual first questions ({faq.length}). Tap to open.
             </p>
           </div>
-          <span
-            aria-hidden="true"
-            className="shrink-0 text-slate-600 transition-transform group-open/faq:rotate-180 dark:text-slate-400"
-          >
-            &#9662;
+          <span aria-hidden="true" className="faq-toggle flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line font-mono text-xl text-muted transition-transform group-open/faq:rotate-45">
+            +
           </span>
         </summary>
-        <div className="space-y-3 border-t border-slate-200 p-5 dark:border-slate-800">
+        <div className="space-y-3 border-t border-line p-4 sm:p-6">
           {faq.map((item) => (
             <details
               key={item.id}
               id={`faq-${item.id}`}
-              className="group/q rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60"
+              className="group/q rounded-xl border border-line bg-surface-raised p-4 sm:p-5"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600">
-                <h3 className="font-semibold text-slate-900 dark:text-white">{item.question}</h3>
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-slate-600 transition-transform group-open/q:rotate-180 dark:text-slate-400"
-                >
-                  &#9662;
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg">
+                <h3 className="font-semibold text-ink">{item.question}</h3>
+                <span aria-hidden="true" className="shrink-0 font-mono text-lg text-muted transition-transform group-open/q:rotate-45">
+                  +
                 </span>
               </summary>
               {String(item.answer)
                 .split(/\n\n/)
                 .map((paragraph) => (
-                  <p key={paragraph} className="mt-3 leading-relaxed text-slate-700 dark:text-slate-300">
+                  <p key={paragraph} className="mt-3 leading-7 text-muted">
                     <RichText text={paragraph} />
                   </p>
                 ))}

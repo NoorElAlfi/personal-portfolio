@@ -4,45 +4,63 @@ import { posts } from "../data/posts";
 import useDocumentTitle from "../lib/useDocumentTitle";
 import { BLOG_TITLE } from "../lib/siteMeta";
 
+const dateFormatter = new Intl.DateTimeFormat("en", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+function formatDate(date) {
+  return dateFormatter.format(new Date(`${date}T00:00:00Z`));
+}
+
+function BlogCard({ post, index }) {
+  const lead = index === 0;
+  return (
+    <li className={lead ? "blog-entry-lead" : "blog-entry"}>
+      <article className={`blog-card interactive-card group ${lead ? "blog-card-lead" : ""}`}>
+        <div className="flex items-center justify-between gap-4 font-mono text-micro uppercase tracking-[0.12em] text-faint">
+          <span className="flex items-center gap-2"><span aria-hidden="true" className="blog-index-dot" />{String(index + 1).padStart(2, "0")} / Note</span>
+          <time dateTime={String(post.date)}>{formatDate(post.date)}</time>
+        </div>
+        <h2 className={`mt-6 font-bold tracking-[-0.045em] text-ink ${lead ? "max-w-3xl text-3xl sm:text-4xl" : "text-xl leading-snug"}`}>
+          <Link to={`/blog/${post.slug}`} className="stretched-link rounded-sm transition-colors hover:text-brand-700 focus-visible:text-brand-700 dark:hover:text-brand-300 dark:focus-visible:text-brand-300">
+            {post.title}
+          </Link>
+        </h2>
+        <p className={`mt-4 text-sm leading-7 text-muted ${lead ? "max-w-3xl sm:text-base" : ""}`}>{post.summary}</p>
+        <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-4">
+          {post.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
+        </div>
+        <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+          <span className="font-mono text-micro font-semibold uppercase tracking-[0.12em] text-brand-700 dark:text-brand-300">Read the write-up</span>
+          <span aria-hidden="true" className="blog-arrow">→</span>
+        </div>
+      </article>
+    </li>
+  );
+}
+
 function Blog() {
   useDocumentTitle(BLOG_TITLE);
   return (
-    <section className="py-2">
-      <div className="mb-10 text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          Blog
-        </h1>
-        <p className="mx-auto mt-2 max-w-xl text-slate-500 dark:text-slate-400">
-          Technical write-ups on personal projects: approach, what broke, and
-          what actually worked.
-        </p>
+    <section aria-labelledby="blog-title" className="blog-index-page py-10 sm:py-16">
+      <div className="section-heading border-t border-line pt-6">
+        <div className="flex items-center justify-between gap-4">
+          <p className="eyebrow">Engineering notes</p>
+          <span className="font-mono text-micro uppercase tracking-[0.12em] text-faint">{String(posts.length).padStart(2, "0")} published notes</span>
+        </div>
+        <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <h1 id="blog-title" className="blog-masthead-title text-ink">Blog<span className="text-brand-600 dark:text-signal">.</span></h1>
+          <p className="max-w-xl text-base leading-7 text-muted md:mb-3 md:text-right">
+            Technical write-ups on personal projects: approach, what broke, and what actually worked.
+          </p>
+        </div>
       </div>
-      <div className="mx-auto max-w-3xl space-y-5">
-        {posts.map((post) => (
-          <Link
-            key={post.slug}
-            to={`/blog/${post.slug}`}
-            className="group block rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-brand-700"
-          >
-            <h2 className="text-xl font-bold text-slate-900 group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-400">
-              {post.title}
-            </h2>
-            <p className="mt-2 text-slate-600 dark:text-slate-300">
-              {post.summary}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-900/40 dark:text-brand-300"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </Link>
-        ))}
-      </div>
+      <ul className="blog-grid mt-10 list-none p-0">
+        {posts.map((post, index) => <BlogCard key={post.slug} post={post} index={index} />)}
+      </ul>
     </section>
   );
 }

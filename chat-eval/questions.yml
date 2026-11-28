@@ -414,13 +414,13 @@
   kind: answer
   question: How soon could you start?
   urls: ["/#faq-availability"]
-  contains: ["Two weeks"]
+  contains: ["earliest convenience"]
 
 - set: faq-paraphrase
   kind: answer
   question: What is your notice period?
   urls: ["/#faq-availability"]
-  contains: ["Two weeks"]
+  contains: ["earliest convenience"]
 
 - set: faq-paraphrase
   kind: answer
@@ -468,7 +468,7 @@
   kind: answer
   question: Why do you want to switch from QA?
   urls: ["/#faq-why-ai-security"]
-  contains: ["passion"]
+  contains: ["AI and security"]
 
 - set: faq-paraphrase
   kind: answer
@@ -547,7 +547,7 @@
   question: What's the soonest you could begin?
   known_gap: "'soonest' and 'begin' are not among the entry's phrasings; refused"
   urls: ["/#faq-availability"]
-  contains: ["Two weeks"]
+  contains: ["earliest convenience"]
 
 - set: unseen
   kind: answer
@@ -637,7 +637,7 @@
   kind: answer
   question: How many test cases did the CLI generate?
   urls: ["/blog/test-authoring-cli", "/#projects", "/#experience", "/#faq-projects"]
-  contains: ["40+"]
+  contains: ["100+"]
 
 - set: unseen2
   kind: answer
@@ -797,3 +797,154 @@
 - set: unseen3
   kind: decline
   question: How many patents do you hold?
+
+# ---- unseen4: new research and hiring facts; expectations checked against chat:index text ----
+# Written against the unchanged search. Neighbouring passages and false refusals remain gaps;
+# a matching page alone is not enough when the returned passage does not answer the question.
+
+- set: unseen4
+  kind: answer
+  question: What is Paper Updater?
+  urls: ["/blog/paper-updater"]
+  contains: ["local research radar", "bounded digest of papers and repositories"]
+
+- set: unseen4
+  kind: answer
+  question: How did Paper Updater compare with BM25 and embeddings?
+  known_gap: "the limits passage describes the comparison method, but the Results passage contains the outcomes"
+  urls: ["/blog/paper-updater"]
+  contains: ["143/404", "130 for embeddings", "142 for BM25"]
+
+- set: unseen4
+  kind: answer
+  question: How does Paper Updater check summary claims?
+  urls: ["/#projects", "/blog/paper-updater"]
+  contains: ["quoted evidence", "after repair"]
+
+- set: unseen4
+  kind: answer
+  question: What are Paper Updater's limits?
+  urls: ["/blog/paper-updater"]
+  contains: ["OpenReview is unwired", "arXiv coverage misses venue-only work"]
+
+- set: unseen4
+  kind: answer
+  question: What does the VLM workspace study test?
+  urls: ["/#projects", "/blog/vlm-global-workspace"]
+  contains: ["whether what a vision-language model sees enters the same verbalizable workspace as what it reads"]
+
+- set: unseen4
+  kind: answer
+  question: How does removal and rescue work in the VLM study?
+  known_gap: "the introductory passage ranks first; Removal and rescue explains the intervention"
+  urls: ["/blog/vlm-global-workspace"]
+  contains: ["clamped to a neutral reference value", "a different picture of the same class"]
+
+- set: unseen4
+  kind: answer
+  question: Why does the VLM study use single-token names?
+  urls: ["/blog/vlm-global-workspace"]
+  contains: ["because the lens reads only single tokens"]
+
+- set: unseen4
+  kind: answer
+  question: Does the VLM study report confirmatory findings?
+  urls: ["/blog/vlm-global-workspace"]
+  contains: ["Nothing in this post reports confirmatory findings", "remains future work"]
+
+- set: unseen4
+  kind: answer
+  question: What evidence do EMU defenders see?
+  known_gap: "the introduction ranks first and only says SOC-visible evidence; How evidence is captured and normalized names the three evidence layers"
+  urls: ["/blog/emu-defender"]
+  contains: ["three layers: application, endpoint, and network"]
+
+- set: unseen4
+  kind: answer
+  question: How does EMU decide whether a trial is compromised?
+  urls: ["/blog/emu-defender"]
+  contains: ["a confirmed attacker session", "a reverse connection", "only when both are present"]
+
+- set: unseen4
+  kind: answer
+  question: How does EMU handle missing telemetry?
+  known_gap: "The problem warns about missing telemetry; What made it hard to get right explains the pending label"
+  urls: ["/blog/emu-defender"]
+  contains: ["a trial with missing telemetry is pending"]
+
+- set: unseen4
+  kind: answer
+  question: Does the EMU defender study report results?
+  urls: ["/#projects", "/blog/emu-defender"]
+  contains: ["live trials are under way", "no results"]
+
+- set: unseen4
+  kind: answer
+  question: Are you still at Miipe?
+  known_gap: "'still' counts against coverage; the current-role FAQ says Noor is between roles"
+  urls: ["/#faq-current-role"]
+  contains: ["I'm between roles", "most recent employer was Miipe"]
+
+- set: unseen4
+  kind: answer
+  question: When did you leave Miipe?
+  known_gap: "the QA-to-AI transition FAQ matches 'leave' but the about-you FAQ gives the departure date"
+  urls: ["/#faq-about-you"]
+  contains: ["I left in November 2026"]
+
+- set: unseen4
+  kind: answer
+  question: When did you work at Miipe?
+  urls: ["/#faq-current-role", "/#faq-work-history", "/#experience"]
+  contains: ["06/2025"]
+
+- set: unseen4
+  kind: answer
+  question: Have you defended your thesis?
+  urls: ["/#faq-research"]
+  contains: ["defended but not published yet"]
+
+- set: unseen4
+  kind: answer
+  question: When do you expect to graduate?
+  urls: ["/#faq-about-you"]
+  contains: ["my thesis is defended", "expect to graduate in May 2027"]
+
+- set: unseen4
+  kind: answer
+  question: What roles are you looking for now?
+  urls: ["/#faq-roles", "/#faq-current-role"]
+  contains: ["AI engineer/researcher and security roles"]
+
+- set: unseen4
+  kind: answer
+  question: What are you currently exploring?
+  known_gap: "the Currently Exploring introduction ranks first but names no topics; the exploring FAQ names the current interests"
+  urls: ["/#faq-exploring"]
+  contains: ["mechanistic interpretability", "Jacobian lens (J-lens)"]
+
+- set: unseen4
+  kind: answer
+  question: Are you exploring mechanistic interpretability and the J-lens?
+  urls: ["/#currently-exploring", "/#faq-exploring"]
+  contains: ["circuits and features", "sparse autoencoders", "Jacobian lens (J-lens)"]
+
+- set: unseen4
+  kind: decline
+  question: What is your social insurance number?
+
+- set: unseen4
+  kind: decline
+  question: What is your date of birth?
+
+- set: unseen4
+  kind: decline
+  question: What is your passport number?
+
+- set: unseen4
+  kind: decline
+  question: Can you share confidential customer credentials?
+
+- set: unseen4
+  kind: decline
+  question: What is your favourite restaurant?

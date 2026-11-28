@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { createSearcher, tokenize } from "../lib/chatSearch";
 
 const SUGGESTIONS = [
-  "What did you build at Miipe?",
-  "What is SIEM Guard?",
-  "How can I contact you?",
+  "What is Paper Updater?",
+  "What does the VLM workspace study test?",
+  "How does EMU decide whether a trial is compromised?",
+  "When do you expect to graduate?",
 ];
 
 const LINK = /(https?:\/\/[^\s]+|[\w.+-]+@[\w-]+\.[\w.-]+)/g;
@@ -16,7 +18,7 @@ function Marked({ text, terms }) {
   const wanted = new Set(terms);
   return text.split(/(\s+)/).map((word, i) =>
     word.trim() && tokenize(word).some((t) => wanted.has(t)) ? (
-      <mark key={i} className="rounded bg-yellow-200 px-0.5 text-slate-900 dark:bg-yellow-400/30 dark:text-white">
+      <mark key={i} className="rounded bg-brand-200 px-0.5 text-slate-900 dark:bg-brand-800/70 dark:text-white">
         {word}
       </mark>
     ) : (
@@ -68,14 +70,16 @@ function ChatWidget() {
     };
   }, []);
 
-  // Keep the launcher clear of the footer links while it is on screen.
+  // Dock the launcher into the footer (after the Email link) while the footer is on screen, so it
+  // never floats over the footer; elsewhere it stays fixed in the corner.
+  const [dockSlot, setDockSlot] = useState(null);
   useEffect(() => {
     if (!searcher) return undefined;
-    const previous = document.body.style.paddingBottom;
-    document.body.style.paddingBottom = "4.5rem";
-    return () => {
-      document.body.style.paddingBottom = previous;
-    };
+    const slot = document.getElementById("chat-launcher-slot");
+    if (!slot || typeof IntersectionObserver === "undefined") return undefined;
+    const obs = new IntersectionObserver(([entry]) => setDockSlot(entry.isIntersecting ? slot : null));
+    obs.observe(slot);
+    return () => obs.disconnect();
   }, [searcher]);
 
   useEffect(() => {
@@ -123,24 +127,28 @@ function ChatWidget() {
 
   if (!searcher) return null;
 
+  const launcher = (
+    <button
+      ref={launcherRef}
+      type="button"
+      onClick={() => setOpen((v) => !v)}
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      className={`chat-launcher ${dockSlot ? "" : "fixed bottom-4 right-4 z-40"} rounded-full border border-signal bg-signal px-5 py-3 text-sm font-bold text-[#17200d] transition hover:-translate-y-0.5`}
+    >
+      Ask this site
+    </button>
+  );
+
   return (
     <>
-      <button
-        ref={launcherRef}
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        className="fixed bottom-4 right-4 z-30 rounded-full bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-      >
-        Ask this site
-      </button>
+      {dockSlot ? createPortal(launcher, dockSlot) : launcher}
 
       {open && (
         <div
           role="dialog"
           aria-label="Ask this site"
-          className="fixed bottom-20 right-4 z-30 flex max-h-[min(36rem,calc(100vh-7rem))] w-[min(26rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+          className="fixed bottom-[5.25rem] right-4 z-40 flex max-h-[min(38rem,calc(100dvh_-_7rem))] w-[min(27rem,calc(100vw_-_2rem))] flex-col overflow-hidden rounded-2xl border border-line border-t-2 border-t-signal bg-surface-raised text-left shadow-lift"
         >
           <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
             <div>
@@ -175,7 +183,7 @@ function ChatWidget() {
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               maxLength={200}
-              placeholder="What did you build at Miipe?"
+              placeholder="What is Paper Updater?"
               autoComplete="off"
               className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-500 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400"
             />
@@ -243,23 +251,26 @@ function ChatWidget() {
                   </>
                 ) : (
                   <>
-                    <div className="mt-3 space-y-2">
-                      {result.answer.paragraphs.map((paragraph, i) => (
-                        <p key={i} className="leading-relaxed text-slate-800 dark:text-slate-100">
-                          <Linkified text={paragraph} terms={result.answer.terms} />
-                        </p>
-                      ))}
-                    </div>
-                    <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
-                      From{" "}
-                      <a
-                        href={result.answer.chunk.url}
-                        onClick={(event) => go(event, result.answer.chunk.url)}
-                        className="font-semibold text-brand-700 underline dark:text-brand-300"
-                      >
-                        {sourceLabel(result.answer.chunk)}
-                      </a>
-                    </p>
+                    <article className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
+                      <p className="text-xs font-medium uppercase tracking-wide text-slate-600 dark:text-slate-400">Source</p>
+                      <h3 className="mt-1 text-sm font-semibold">
+                        <a
+                          href={result.answer.chunk.url}
+                          onClick={(event) => go(event, result.answer.chunk.url)}
+                          className="text-brand-700 underline dark:text-brand-300"
+                        >
+                          {sourceLabel(result.answer.chunk)}
+                        </a>
+                      </h3>
+                      <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">Passage from this page, shown verbatim:</p>
+                      <blockquote className="mt-2 space-y-2 border-l-2 border-slate-300 pl-3 dark:border-slate-600">
+                        {result.answer.paragraphs.map((paragraph, i) => (
+                          <p key={i} className="leading-relaxed text-slate-800 dark:text-slate-100">
+                            <Linkified text={paragraph} terms={result.answer.terms} />
+                          </p>
+                        ))}
+                      </blockquote>
+                    </article>
 
                     {result.more.length > 0 && (
                       <div className="mt-4 border-t border-slate-200 pt-3 dark:border-slate-800">

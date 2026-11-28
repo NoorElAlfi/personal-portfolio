@@ -4,7 +4,7 @@ date: 2026-10-23
 project: test-authoring-cli
 kind: experiment
 visibility: public
-summary: A CLI built at Miipe that generates test cases from YAML instead of the web UI (40+ in a dev-team tenant); Claude Code used it to write an 8-step purchase test and repair a broken one.
+summary: A CLI built at Miipe that generates test cases from YAML instead of the web UI (100+ in a dev-team tenant); Claude Code used it to write an 8-step purchase test and repair a broken one.
 links: []
 tags:
   - agents
@@ -16,7 +16,7 @@ status: pending
 sources:
   - "repo: local, not published (B:/katsu-cli-tools); 47 commits between 2026-10-15 and 2026-10-23; the employer (Miipe) is named in public content, the platform itself is deliberately not"
   - "test suite: 891 passed in 16.30s (run 2026-10-23), offline, against a stateful in-memory fake of the platform API and a stubbed model"
-  - "tenant: the dev team gave me access to a tenant of my own for testing; 40+ test cases were generated in it automatically, without using the web UI once (stated by Noor, 2026-10-23)"
+  - "tenant: the dev team gave me access to a tenant of my own for testing; 100+ test cases were generated in it automatically, without using the web UI once (stated by Noor, 2026-10-23)"
   - "outcomes stated by Noor (2026-10-23, from the demo deck): moving an 80-instruction test between tenants by hand took hours; on a previous project a run took about 40 minutes to fail on a single change; the copy command moves a test with its variables and UI elements as one dry-run plan; check rehearses a test in a real browser before a run"
   - "playwright-cli (npm install -g @playwright/cli) is used in two places: katsu check counts what each XPath finds on the pages a test file names (--follow clicks, types, reads text and evaluates assertions) and katsu draft --browser gives the model render_page and check_selector; both are limited to 6 public practice hosts, enforced before the browser, in its allowedOrigins setting and on the final address; the check rehearsal found 3 missing selectors on the broken-selector example (id my-text versus my-text-id)"
   - "the platform's authoring API is not publicly documented; the server validates almost nothing: it accepts invented instruction names, negative waits and a step order of 999, and wrong field names give HTTP 500, so all validation lives in the tool and is driven by the live instruction catalog"
